@@ -39,9 +39,9 @@ export function NotificationSettingsSection({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground">
-        Message wording, delivery timing, and the WhatsApp connection itself. See{" "}
-        <code>whatsapp-service/README.md</code> for the ban-risk disclosure and pairing steps before
-        switching the provider below to WhatsApp.
+        Message wording, delivery timing, and the WhatsApp connection itself. WhatsApp reminders
+        use an unofficial connection, so WhatsApp can ban the paired number. Use a dedicated
+        number, not anyone&apos;s personal one.
       </p>
       {settings?.whatsapp_provider === "baileys" ? <WhatsAppConnectionCard /> : null}
       {templates.map((template) => (
@@ -93,8 +93,7 @@ function WhatsAppConnectionCard() {
         ) : !status.reachable ? (
           <p role="alert" className="text-sm text-destructive">
             {status.error ?? "Could not reach the WhatsApp service."} Confirm WHATSAPP_SERVICE_URL /
-            WHATSAPP_SERVICE_API_KEY are set and the service is running (see{" "}
-            <code>whatsapp-service/README.md</code>).
+            WHATSAPP_SERVICE_API_KEY are set and the service is running.
           </p>
         ) : status.connected ? (
           <>
@@ -244,8 +243,8 @@ function DeliverySettingsCard({ settings }: { settings: NotificationSettingsRow 
             </SelectContent>
           </Select>
           <p className="text-xs text-muted-foreground">
-            Switching to WhatsApp shows a connection card above — read{" "}
-            <code>whatsapp-service/README.md</code>&apos;s ban-risk note before pairing a real number.
+            Switching to WhatsApp shows a connection card above. Only pair a dedicated number,
+            since WhatsApp can ban it.
           </p>
         </div>
         {error ? (
