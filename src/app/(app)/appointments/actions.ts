@@ -32,7 +32,6 @@ export interface ActionResult {
   message?: string;
 }
 
-/** Every mutation below revalidates the three surfaces that show appointment data. */
 function revalidateAppointmentSurfaces(patientId?: string) {
   revalidatePath("/appointments");
   revalidatePath("/missed-visits");
@@ -149,14 +148,6 @@ export async function markAppointmentMissedAction(
   return { status: "success" };
 }
 
-/**
- * Manual "send reminder now" trigger, going through the same
- * notifications facade as the cron sweep. Any active staff
- * member, not just an administrator, per reminders_insert's RLS policy
- * (migration 0009). Uses the ordinary RLS-scoped client (a real staff
- * member is acting here), unlike the cron sweep which must use the
- * service-role client — see sendReminderForAppointment's own comment.
- */
 export async function sendReminderNowAction(
   appointmentId: string,
   patientId: string,
@@ -171,7 +162,6 @@ export async function sendReminderNowAction(
   return { status: "success" };
 }
 
-/** Prefills the "Add appointment" dialog's visit number / suggested date, per the ANC scheduling engine (ancService). */
 export async function getNextVisitSuggestionAction(
   pregnancyId: string,
 ): Promise<NextVisitSuggestion> {
@@ -194,12 +184,6 @@ export interface PatientPickerResult {
   pregnancyId: string | null;
 }
 
-/**
- * Backs the patient search inside "Add appointment" when opened from the
- * calendar (no patient context yet, unlike the same dialog opened from
- * a patient's own profile). Bounded to whatever searchPatients already
- * paginates to (20), so the N+1 pregnancy lookup below stays cheap.
- */
 export async function searchPatientsForAppointmentAction(
   query: string,
 ): Promise<PatientPickerResult[]> {

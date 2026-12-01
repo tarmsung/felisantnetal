@@ -39,16 +39,6 @@ type PaginationLinkProps = {
   size?: VariantProps<typeof buttonVariants>["size"]
 } & React.ComponentProps<"a">
 
-/**
- * A plain `<a>` styled with the button variant classes directly, not
- * Base UI's `<Button render={<a/>}>` composition — that composition's
- * server/client prop merge disagreed on `data-slot`/`tabIndex` for a
- * conditionally-disabled link (found live: the hydration mismatch only
- * shows up once a list actually spans more than one page).
- * A pagination link is semantically an `<a>` regardless, so rendering
- * it directly sidesteps the mismatch entirely instead of chasing it
- * through Base UI's internals.
- */
 function PaginationLink({
   className,
   isActive,

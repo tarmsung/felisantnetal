@@ -9,11 +9,6 @@ interface EmptyStateProps {
   className?: string;
 }
 
-/**
- * Reusable "nothing here yet" panel — used for genuinely empty data
- * (e.g. no missed appointments today). Every screen should reuse it
- * rather than hand-rolling its own empty/placeholder markup.
- */
 export function EmptyState({
   icon: Icon,
   title,

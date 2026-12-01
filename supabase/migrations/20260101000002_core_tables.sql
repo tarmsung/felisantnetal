@@ -1,10 +1,3 @@
--- Migration 0002: users & community health workers
---
--- public.users mirrors auth.users 1:1 (id is a FK to auth.users.id).
--- Supabase Auth owns credentials (password hashes, sessions, MFA); this
--- table only holds the application-facing profile: name, role, status.
--- Never store a password or password hash here.
-
 create table public.users (
   id uuid primary key references auth.users (id) on delete cascade,
   full_name text not null,

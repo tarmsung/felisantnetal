@@ -7,14 +7,6 @@ export interface WhatsAppConnectionStatus {
   error?: string;
 }
 
-/**
- * Backs the Settings → Notifications tab's connection card. Calls the
- * whatsapp-service directly (not through the generic NotificationProvider
- * interface — connection/pairing status isn't a concept the "send a
- * message" facade needs to know about) so an administrator can see
- * whether pairing is needed without leaving the app, and the service's
- * API key never reaches the browser.
- */
 export async function getWhatsAppConnectionStatus(): Promise<WhatsAppConnectionStatus> {
   const baseUrl = process.env.WHATSAPP_SERVICE_URL;
   const apiKey = process.env.WHATSAPP_SERVICE_API_KEY;
@@ -42,7 +34,6 @@ export async function getWhatsAppConnectionStatus(): Promise<WhatsAppConnectionS
   }
 }
 
-/** Backs a "Log out / re-pair" button — ends the session and clears stored credentials on the service side. */
 export async function logoutWhatsAppConnection(): Promise<{ success: boolean; error?: string }> {
   const baseUrl = process.env.WHATSAPP_SERVICE_URL;
   const apiKey = process.env.WHATSAPP_SERVICE_API_KEY;

@@ -24,8 +24,6 @@ export function PatientAppointments({
   appointments: AppointmentListRow[];
 }) {
   const router = useRouter();
-  // See appointment-calendar.tsx's comment — derived by id from the
-  // (server-refreshed) `appointments` prop, not a stored copy.
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const selected = appointments.find((a) => a.id === selectedId) ?? null;

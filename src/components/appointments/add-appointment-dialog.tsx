@@ -33,9 +33,7 @@ interface SelectedPatient {
 }
 
 interface AddAppointmentDialogProps {
-  /** Pass when opened from a patient's own profile — skips the search step. */
   initialPatient?: SelectedPatient;
-  /** Button label/variant for the trigger this component renders itself. */
   triggerLabel?: string;
   triggerVariant?: "default" | "outline";
   onCreated?: () => void;
@@ -48,13 +46,6 @@ export function AddAppointmentDialog({
   onCreated,
 }: AddAppointmentDialogProps) {
   const [open, setOpen] = useState(false);
-  // Bumped only when the dialog opens, never on close, and used as the
-  // form's `key` below — remounting a fresh form instance is the
-  // React-idiomatic way to reset several independent pieces of state at
-  // once (rather than an effect imperatively resetting each one, which
-  // both fights the framework and reads as a cascading-render smell to
-  // the linter). Not bumping on close lets the closing animation finish
-  // showing whatever was last there, instead of visibly resetting mid-fade.
   const [sessionId, setSessionId] = useState(0);
 
   return (

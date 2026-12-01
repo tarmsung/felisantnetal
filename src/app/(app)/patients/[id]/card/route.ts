@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth/session";
 import { generatePatientCardPdf } from "@/lib/services/pdfService";
 
-// @react-pdf/renderer needs real Node APIs (see next.config.ts's
-// serverExternalPackages) — this route can never run on the Edge runtime.
 export const runtime = "nodejs";
 
 export async function GET(
@@ -15,13 +13,9 @@ export async function GET(
 
   try {
     const buffer = await generatePatientCardPdf(id, user.full_name);
-    // NextResponse's BodyInit type doesn't accept a Node Buffer directly —
-    // a plain Uint8Array view over the same bytes satisfies it with no copy.
     return new NextResponse(new Uint8Array(buffer), {
       headers: {
         "Content-Type": "application/pdf",
-        // inline, not attachment — staff typically want to preview/print
-        // the card immediately, not save a file to disk first.
         "Content-Disposition": 'inline; filename="anc-card.pdf"',
       },
     });

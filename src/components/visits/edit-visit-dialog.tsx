@@ -17,12 +17,6 @@ import {
 import { updateVisitAdminAction } from "@/app/(app)/visits/actions";
 import type { ClinicalVisitRow } from "@/types/database";
 
-/**
- * Administrator-only correction (see
- * clinicalVisitService.updateVisitAdmin's comment for why this never
- * re-runs the risk rules engine). RLS backs this up independently even
- * if this dialog were somehow reachable by a nurse.
- */
 export function EditVisitDialog({
   visit,
   open,

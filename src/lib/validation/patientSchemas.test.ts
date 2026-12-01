@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { patientFormSchema } from "./patientSchemas";
 
-// Dates are validated against "today", so pin it — these tests must not rot as time passes.
 beforeAll(() => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-11-23T10:00:00Z"));

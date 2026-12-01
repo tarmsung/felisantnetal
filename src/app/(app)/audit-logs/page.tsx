@@ -30,11 +30,6 @@ export default async function AuditLogsPage({
   const params = await searchParams;
   const page = Math.max(1, Number.parseInt(params.page ?? "1", 10) || 1);
 
-  // "All time" (no preset picked yet) is the natural default for an
-  // audit trail, unlike Reports' "last 30 days" — an administrator
-  // investigating something is just as likely to be looking for last
-  // month's change as this week's. Only resolve a range once a preset
-  // is actually chosen.
   const range = params.preset
     ? resolveReportRange(todayKey(), (params.preset as ReportRangePreset) ?? "30d", params.start, params.end)
     : null;

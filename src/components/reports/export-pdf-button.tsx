@@ -1,7 +1,6 @@
 import { FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/** Links straight to the /reports/export route handler (a real GET request, not a client fetch) — the browser's own "open in new tab" handles the PDF response, no JS needed here. */
 export function ExportPdfButton({ href }: { href: string }) {
   return (
     <Button

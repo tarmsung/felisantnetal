@@ -14,13 +14,6 @@ import {
 import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
 
-// NOTE: this project's other primitives (button, dialog, select, ...)
-// are built on @base-ui/react rather than Radix. FormControl below uses
-// React.cloneElement instead of a Radix/Base-UI Slot component — for a
-// single known child (always exactly one form input) this achieves the
-// same "merge props onto the child, don't add a wrapper element" effect
-// without pulling in another primitives library just for this.
-
 const Form = FormProvider
 
 type FormFieldContextValue<

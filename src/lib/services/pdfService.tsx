@@ -14,21 +14,6 @@ import { formatDisplayDate, formatClinicDateTime } from "@/lib/dates";
 import { PatientCardDocument } from "@/lib/pdf/PatientCardDocument";
 import { ReportDocument, type ReportPdfData } from "@/lib/pdf/ReportDocument";
 
-/**
- * PDF generation — the patient ANC card and printable versions of the
- * four Reports-page reports — using @react-pdf/renderer. Every
- * template lives in lib/pdf/ as plain components built from
- * @react-pdf/renderer's own primitives (Document/Page/View/Text), not
- * the app's regular Tailwind/DOM components — the two component sets
- * render to completely different targets and can't be mixed. This file is the
- * only place that touches @react-pdf/renderer's `renderToBuffer`; the
- * route handlers in app/(app)/.../route.ts just call these functions
- * and stream the result. `.tsx` (not `.ts`) because it renders JSX
- * directly into `renderToBuffer`. Clinic settings live in
- * settingsService.ts (edited from the admin Settings page) — this file
- * just consumes it.
- */
-
 export async function generatePatientCardPdf(
   patientId: string,
   generatedByName: string,
@@ -64,7 +49,6 @@ export async function generatePatientCardPdf(
 
 export type ReportPdfType = "attendance" | "missed" | "high-risk" | "patients";
 
-/** Cap on printed rows — a PDF with thousands of table rows stops being a usable printout; the CSV export is the right tool for the full dataset. Never a silent cap: ReportDocument prints a "showing first N of M" note whenever this actually trims something. */
 const MAX_REPORT_PDF_ROWS = 300;
 
 export async function generateReportPdf(

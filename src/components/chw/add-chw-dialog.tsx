@@ -33,11 +33,6 @@ export function AddChwDialog() {
   );
 
   useEffect(() => {
-    // Closing the dialog in response to the server action succeeding is
-    // a real side effect (reacting to an external result), not derived
-    // render-time state — there's no way to compute "should be open"
-    // purely from props/state without also losing the ability to
-    // reopen the dialog for a second add after one success.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (state.success) setOpen(false);
   }, [state.success]);

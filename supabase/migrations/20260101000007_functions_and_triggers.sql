@@ -1,11 +1,3 @@
--- Migration 0007: functions & triggers
--- Business rules that must hold no matter which code path writes to the
--- database (server action, cron job, or a future direct SQL fix) belong
--- here, not only in the application layer.
-
-------------------------------------------------------------------------
--- updated_at maintenance
-------------------------------------------------------------------------
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
@@ -35,9 +27,6 @@ create trigger trg_clinical_rules_updated_at before update on public.clinical_ru
 create trigger trg_notification_templates_updated_at before update on public.notification_templates
   for each row execute function public.set_updated_at();
 
-------------------------------------------------------------------------
--- patient_number generation: FEL-ANC-000001, FEL-ANC-000002, ...
-------------------------------------------------------------------------
 create sequence public.patient_number_seq start 1;
 
 create or replace function public.set_patient_number()
@@ -55,10 +44,6 @@ $$;
 create trigger trg_patients_set_number before insert on public.patients
   for each row execute function public.set_patient_number();
 
-------------------------------------------------------------------------
--- pregnancy_number: auto-increment per patient (1, 2, 3, ...) so repeat
--- pregnancies are supported without the caller having to compute it.
-------------------------------------------------------------------------
 create or replace function public.set_pregnancy_number()
 returns trigger
 language plpgsql
@@ -79,11 +64,6 @@ $$;
 create trigger trg_pregnancies_set_number before insert on public.pregnancies
   for each row execute function public.set_pregnancy_number();
 
-------------------------------------------------------------------------
--- patients.risk_status: denormalized rollup kept consistent from
--- risk_flags, so list/dashboard queries can filter on patients directly
--- instead of joining+aggregating risk_flags on every page load.
-------------------------------------------------------------------------
 create or replace function public.sync_patient_risk_status()
 returns trigger
 language plpgsql
@@ -110,10 +90,6 @@ create trigger trg_risk_flags_sync_patient
   after insert or update or delete on public.risk_flags
   for each row execute function public.sync_patient_risk_status();
 
-------------------------------------------------------------------------
--- risk_flags immutability: the flag itself (what/why/how severe/when)
--- is permanent history. Only the review workflow columns may change.
-------------------------------------------------------------------------
 create or replace function public.protect_risk_flag_history()
 returns trigger
 language plpgsql
@@ -136,11 +112,6 @@ $$;
 create trigger trg_risk_flags_protect before update on public.risk_flags
   for each row execute function public.protect_risk_flag_history();
 
-------------------------------------------------------------------------
--- Generic guards: never hard-delete health records, and never mutate
--- the append-only audit log. These fire even for a service-role
--- connection, which is the one client that bypasses RLS.
-------------------------------------------------------------------------
 create or replace function public.prevent_delete()
 returns trigger
 language plpgsql

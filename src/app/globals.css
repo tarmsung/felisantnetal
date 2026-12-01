@@ -4,16 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Felis Clinic design tokens.
- * Source of truth: the clinic's brand guide (see /assets brand kit).
- *   Primary Teal  #0D6E67   Leaf Green #4CAF83   Mint       #A8E6CF
- *   Care Pink     #FFD6DA   Deep Navy  #0F1F2E   Light Gray #F5F7F9
- * Status colors (success/warning/danger/info) are a UI convention layered
- * on top of the brand palette for badges, alerts and risk indicators.
- * These are used sparingly and never
- * as the *only* signal of status (icons/text labels always accompany them).
- */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

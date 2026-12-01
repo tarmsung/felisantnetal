@@ -11,14 +11,11 @@ export interface ReportPdfData {
   generatedByName: string;
   metrics: Array<{ label: string; value: string }>;
   tableHeaders: string[];
-  /** Column widths as percentages, summing to 100 — must match tableHeaders.length. */
   tableColumnWidths: number[];
   tableRows: string[][];
-  /** True row count before any cap was applied — see pdfService's MAX_REPORT_PDF_ROWS. */
   totalRowCount: number;
 }
 
-/** Any of the four Reports-page report types, rendered generically from already-computed reportService output — same summary/table data the on-screen page and the CSV export use, just laid out for print. */
 export function ReportDocument({
   clinicSettings,
   reportTitle,

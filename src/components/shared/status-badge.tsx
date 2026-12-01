@@ -18,12 +18,6 @@ const DOT_CLASSES: Record<BadgeTone, string> = {
   info: "bg-info",
 };
 
-/**
- * Generic status chip used across patients/appointments/risk flags.
- * Always pairs the color with a text label (never rely on color alone
- * to convey status) — the dot is a secondary,
- * glanceable signal, not the only one.
- */
 export function StatusBadge({
   label,
   tone = "default",

@@ -1,11 +1,3 @@
--- Migration 0010: default configuration rows
---
--- These are STRUCTURAL defaults only (the 8 ANC visit slots, the
--- notification settings, and the clinic's WhatsApp reminder message
--- template). No clinical threshold or gestational-week timing is
--- seeded — those stay NULL / is_active = false until an administrator
--- enters an approved value via Settings.
-
 insert into public.anc_schedule_templates (visit_number, visit_key, label, recommended_gestational_week, is_active, notes)
 values
   (1, 'anc_visit_1', 'ANC Visit 1', null, true, 'Recommended gestational week not yet configured. Set this against the clinic''s approved ANC guideline in Settings before the scheduling engine will suggest a date automatically.'),
@@ -17,9 +9,6 @@ values
   (7, 'anc_visit_7', 'ANC Visit 7', null, true, 'Recommended gestational week not yet configured.'),
   (8, 'anc_visit_8', 'ANC Visit 8', null, true, 'Recommended gestational week not yet configured.');
 
--- Placeholder rule slots for the core ANC measurements (weight, BP,
--- fundal height, FHR, Hb). Each is inactive with no threshold until an
--- administrator supplies one.
 insert into public.clinical_rules (rule_key, label, field, operator, threshold_min, threshold_max, severity, message, is_active)
 values
   ('systolic_bp_high', 'Elevated systolic blood pressure', 'blood_pressure_systolic', 'gte', null, null, 'high', 'Clinical review required: systolic blood pressure outside the configured range.', false),
@@ -28,7 +17,6 @@ values
   ('abnormal_fhr', 'Abnormal fetal heart rate', 'fetal_heart_rate', 'outside', null, null, 'high', 'Clinical review required: fetal heart rate outside the configured range.', false),
   ('low_fundal_height', 'Fundal height below expected range', 'fundal_height_cm', 'lt', null, null, 'medium', 'Clinical review required: fundal height below the configured threshold for gestational age.', false);
 
--- The reminder message text below is the clinic's own wording.
 insert into public.notification_templates (channel, template_key, body_template, is_active)
 values (
   'whatsapp',
@@ -40,7 +28,5 @@ values (
 insert into public.clinic_settings (id, clinic_name, address, phone, email, logo_url)
 values (true, 'Felis Clinic', 'Marondera, Zimbabwe', null, null, '/brand/felis-logo.png');
 
--- Reminders go out 48 hours before the appointment. Retry settings are
--- operational, not clinical, defaults and remain administrator-editable.
 insert into public.notification_settings (id, reminder_hours_before, retry_max_attempts, retry_backoff_minutes)
 values (true, 48, 3, 30);

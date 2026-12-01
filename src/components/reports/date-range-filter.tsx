@@ -12,16 +12,6 @@ import {
 } from "@/components/ui/select";
 import { REPORT_RANGE_PRESETS } from "@/lib/reportRange";
 
-/**
- * URL-param-driven date range picker shared by every report-style tab
- * (preset dropdown + custom start/end when "Custom range" is chosen).
- * Preserves whatever other params are already on the URL (e.g. `type`).
- * `presets`/`defaultPreset`/`defaultLabel` let a caller offer a
- * different preset list — the Audit Log viewer adds an "All time"
- * entry and defaults to it, since (unlike a Reports page) there's no
- * reason an audit trail should default to hiding everything older than
- * 30 days.
- */
 export function DateRangeFilter({
   presets = REPORT_RANGE_PRESETS,
   defaultPreset = "30d",

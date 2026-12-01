@@ -41,7 +41,6 @@ export function VisitDetailSheet({
   onOpenChange: (open: boolean) => void;
   onChanged?: () => void;
   isAdmin: boolean;
-  /** Suppress the "View patient profile" link when the sheet is already rendered on that profile. */
   hidePatientLink?: boolean;
 }) {
   const [riskFlags, setRiskFlags] = useState<RiskFlagRow[]>([]);

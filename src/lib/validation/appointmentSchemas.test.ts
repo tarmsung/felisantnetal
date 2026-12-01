@@ -6,7 +6,6 @@ import {
   addAppointmentNoteSchema,
 } from "./appointmentSchemas";
 
-// Appointment times must not be in the past, so pin "now" (these tests must not rot).
 beforeAll(() => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date("2026-11-23T10:00:00Z"));

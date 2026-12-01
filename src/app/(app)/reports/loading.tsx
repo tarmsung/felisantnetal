@@ -1,11 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 
-/**
- * Reports aggregates over a whole date range and renders trend charts;
- * this file-based loading UI covers that stretch, same reasoning as
- * dashboard/loading.tsx.
- */
 export default function ReportsLoading() {
   return (
     <div className="flex flex-col gap-6">

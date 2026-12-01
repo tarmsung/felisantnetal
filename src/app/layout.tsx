@@ -4,8 +4,6 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
-// Inter is the clinic's brand typeface (see brand guide: "Inter Semi Bold"
-// for headings, "Inter Regular" for body copy).
 const inter = Inter({
   variable: "--font-sans",
   subsets: ["latin"],

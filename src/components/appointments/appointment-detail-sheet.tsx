@@ -44,11 +44,6 @@ export function AppointmentDetailSheet({
 
   if (!appointment) return null;
 
-  // "Mark completed, Reschedule, Contact patient, Add note" all stay
-  // available on a *missed* appointment —
-  // a missed visit isn't a dead end, it's exactly the case the Missed
-  // Visits page exists to help a nurse resolve. Only "Mark missed"
-  // itself doesn't make sense to offer again once already missed.
   const canResolve = appointment.status === "scheduled" || appointment.status === "missed";
   const canMarkMissed = appointment.status === "scheduled";
 

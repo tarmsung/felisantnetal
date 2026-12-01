@@ -31,14 +31,6 @@ export function usePageHeaderContext(): PageHeaderContextValue {
   return ctx;
 }
 
-/**
- * Lets a page override the header's title/subtitle for routes the
- * static nav config (lib/navigation.ts) can't know about ahead of time
- * — a patient's name on their profile page, "Register Patient" on the
- * new-patient form, etc. Render <SetPageHeader .../> (a thin wrapper
- * around this) from the page; it clears itself on unmount so navigating
- * away falls back to the nav-config-derived title.
- */
 export function usePageHeader(override: HeaderOverride | null) {
   const { setOverride } = usePageHeaderContext();
   const title = override?.title;

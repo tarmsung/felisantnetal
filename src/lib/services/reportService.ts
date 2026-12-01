@@ -13,21 +13,9 @@ import { clinicDateKey } from "@/lib/dates";
 import { listMissedAppointments, type MissedAppointmentRow } from "@/lib/services/appointmentService";
 import type { AppointmentStatus, PatientStatus, RiskSeverity, RiskStatus } from "@/types/database";
 
-/**
- * Monthly attendance, missed-visit,
- * high-risk and patient-summary reports, plus the dashboard's trend
- * charts — all built on real aggregate queries over a caller-supplied
- * clinic-local date range (see lib/reportRange.ts), never sample data.
- * A small clinic's appointment/patient volume makes "fetch the rows in
- * range, bucket/aggregate in JS" the simplest correct approach — no
- * need for a materialized view or a raw SQL aggregate this scale
- * doesn't call for.
- */
-
 function rangeToIso(startKey: string, endKey: string): { startIso: string; endIso: string } {
   return {
     startIso: getDayRange(startKey).startIso,
-    // endKey is inclusive, so the exclusive upper bound is the start of the day *after* it.
     endIso: getDayRange(endKey).endIso,
   };
 }
@@ -35,10 +23,6 @@ function rangeToIso(startKey: string, endKey: string): { startIso: string; endIs
 function bucketKeyFor(dateKey: string, granularity: "week" | "month"): string {
   return granularity === "week" ? startOfWeekKey(dateKey) : startOfMonthKey(dateKey);
 }
-
-// ---------------------------------------------------------------------------
-// Attendance
-// ---------------------------------------------------------------------------
 
 export interface AttendanceTrendPoint {
   bucketKey: string;
@@ -62,7 +46,6 @@ export interface AttendanceReport {
     missed: number;
     cancelled: number;
     rescheduled: number;
-    /** completed / (completed + missed) — null when neither has happened yet in range. */
     adherenceRate: number | null;
   };
 }
@@ -75,7 +58,6 @@ const APPOINTMENT_STATUSES: AppointmentStatus[] = [
   "rescheduled",
 ];
 
-/** Backs both the Dashboard's attendance trend/status charts and the Reports page's Attendance tab. */
 export async function getAttendanceReport(startKey: string, endKey: string): Promise<AttendanceReport> {
   const supabase = await createSupabaseServerClient();
   const { startIso, endIso } = rangeToIso(startKey, endKey);
@@ -130,13 +112,8 @@ export async function getAttendanceReport(startKey: string, endKey: string): Pro
   };
 }
 
-// ---------------------------------------------------------------------------
-// Risk overview
-// ---------------------------------------------------------------------------
-
 const RISK_SEVERITIES: RiskSeverity[] = ["low", "medium", "high", "critical"];
 
-/** Current snapshot (not range-scoped — "how much active risk is there right now"), backs the Dashboard's risk chart. */
 export async function getActiveRiskBySeverity(): Promise<Array<{ severity: RiskSeverity; count: number }>> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.from("risk_flags").select("severity").eq("status", "active");
@@ -165,7 +142,6 @@ export interface HighRiskReport {
   rows: HighRiskReportRow[];
 }
 
-/** Backs the Reports page's High Risk tab — a current active-flags snapshot plus what happened within the selected range. */
 export async function getHighRiskReport(startKey: string, endKey: string): Promise<HighRiskReport> {
   const supabase = await createSupabaseServerClient();
   const { startIso, endIso } = rangeToIso(startKey, endKey);
@@ -220,10 +196,6 @@ export async function getHighRiskReport(startKey: string, endKey: string): Promi
   };
 }
 
-// ---------------------------------------------------------------------------
-// Missed visits
-// ---------------------------------------------------------------------------
-
 export interface MissedVisitReport {
   totalMissed: number;
   avgDaysOverdue: number | null;
@@ -231,7 +203,6 @@ export interface MissedVisitReport {
   rows: MissedAppointmentRow[];
 }
 
-/** Scopes appointmentService.listMissedAppointments to a date range rather than duplicating its patient/CHW join logic. */
 export async function getMissedVisitReport(startKey: string, endKey: string): Promise<MissedVisitReport> {
   const { startIso, endIso } = rangeToIso(startKey, endKey);
   const rows = await listMissedAppointments({ scheduledFromIso: startIso, scheduledToIso: endIso });
@@ -254,10 +225,6 @@ export async function getMissedVisitReport(startKey: string, endKey: string): Pr
     rows,
   };
 }
-
-// ---------------------------------------------------------------------------
-// Patient summary (registrations + current composition)
-// ---------------------------------------------------------------------------
 
 export interface PatientSummaryReportRow {
   fullName: string;
@@ -283,7 +250,6 @@ export interface PatientSummaryReport {
 const PATIENT_STATUSES: PatientStatus[] = ["active", "inactive", "transferred"];
 const RISK_STATUSES: RiskStatus[] = ["normal", "high_risk"];
 
-/** Backs the Reports page's Patient Summary tab and the Dashboard's registration trend chart. */
 export async function getPatientSummaryReport(startKey: string, endKey: string): Promise<PatientSummaryReport> {
   const supabase = await createSupabaseServerClient();
 

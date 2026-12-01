@@ -14,7 +14,6 @@ const STATUS_TONE = {
   resolved: "success",
 } as const;
 
-/** One risk flag with its severity, reason, and (if active) a way to review it — used on both the High Risk page and a patient's own Risk Flags tab. */
 export function RiskFlagItem({
   flag,
   patientId,

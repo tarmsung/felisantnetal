@@ -15,7 +15,6 @@ export interface ClinicalVisitListRow extends ClinicalVisitWithRecorder {
   patient_risk_status: RiskStatus;
 }
 
-/** Every visit_number already recorded for this pregnancy (any visit) — feeds ancService.suggestNextVisitNumber and blocks a duplicate entry client-side before the DB's unique constraint would. */
 export async function getRecordedVisitNumbers(pregnancyId: string): Promise<number[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -27,7 +26,6 @@ export async function getRecordedVisitNumbers(pregnancyId: string): Promise<numb
   return (data ?? []).map((row) => row.visit_number);
 }
 
-/** Same "fetch, then one batched `.in()` lookup" pattern as auditService/appointmentService — no postgrest embedding, see types/database.ts. */
 async function attachRecorderNames(rows: ClinicalVisitRow[]): Promise<ClinicalVisitWithRecorder[]> {
   if (rows.length === 0) return [];
   const supabase = await createSupabaseServerClient();
@@ -81,7 +79,6 @@ export interface ListRecentVisitsResult {
   pageSize: number;
 }
 
-/** Backs the clinic-wide "ANC Visits" page (nav item) — every visit recorded, most recent first. */
 export async function listRecentVisits(page = 1): Promise<ListRecentVisitsResult> {
   const supabase = await createSupabaseServerClient();
   const safePage = Math.max(1, page);
@@ -128,21 +125,9 @@ export interface RecordVisitInput {
 export interface RecordVisitResult {
   visit: ClinicalVisitRow;
   riskFlags: RiskFlagRow[];
-  /** Set when the visit itself recorded fine but risk evaluation blew up (e.g. a database error) — surfaced rather than silently swallowed, since a real risk could have gone undetected. */
   riskEvaluationError?: string;
 }
 
-/**
- * Records a clinical visit, evaluates it against the configured risk
- * rules (riskService), and — if this visit was recorded against a
- * scheduled/missed appointment — completes that appointment as part of
- * the same action rather than leaving the nurse to do it separately
- * (a visit is the real-world event an appointment
- * exists to track). clinical_visits has no nurse UPDATE policy at all
- * (migration 0009), so this is deliberately create-only; a mistaken
- * entry is corrected by an administrator via updateVisitAdmin below,
- * never silently overwritten here.
- */
 export async function recordVisit(
   input: RecordVisitInput,
   actingUserId: string,
@@ -170,7 +155,6 @@ export async function recordVisit(
     .single();
 
   if (error || !data) {
-    // Postgres unique_violation — clinical_visits' (pregnancy_id, visit_number) constraint (migration 0004).
     if (error?.code === "23505") {
       throw new Error(`Visit ${input.visitNumber} has already been recorded for this pregnancy.`);
     }
@@ -195,14 +179,6 @@ export async function recordVisit(
     },
   });
 
-  // The visit itself is already safely recorded at this point — a bug
-  // or transient failure in risk evaluation must never make a nurse
-  // think the visit wasn't saved, or worse, prompt a re-entry attempt
-  // that collides with the (pregnancy_id, visit_number) unique
-  // constraint. It's surfaced back to the caller rather than silently
-  // swallowed like a failed audit write (auditService.logAuditEvent),
-  // though, since an undetected risk here is a bigger problem than an
-  // undetected error there.
   let riskFlags: RiskFlagRow[] = [];
   let riskEvaluationError: string | undefined;
   try {
@@ -242,18 +218,6 @@ export interface UpdateVisitInput {
   clinicalNotes?: string;
 }
 
-/**
- * Administrator-only correction of an existing visit (RLS backs this up
- * independently — migration 0009's clinical_visits_update_admin is the
- * only UPDATE policy on the table). Deliberately does NOT re-run
- * riskService against the corrected values: risk_flags are permanent
- * history of what was believed true at the time (migration 0007's
- * protect_risk_flag_history), and silently raising or "un-raising" a
- * flag as a side effect of a data correction would bypass the human
- * review the flag review workflow exists for. If a correction changes
- * a value enough to matter clinically, review it manually via the
- * Risk Flags tab.
- */
 export async function updateVisitAdmin(
   visitId: string,
   input: UpdateVisitInput,

@@ -28,21 +28,10 @@ import { RegistrationTrendChart } from "@/components/reports/registration-trend-
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-/**
- * Every count and chart below is a live query — there is no seeded/demo
- * dashboard data, by design. On a fresh database this legitimately
- * renders zeros and empty charts. The four trend charts reuse
- * reportService with fixed, dashboard-appropriate ranges rather than a
- * user-adjustable one — that's what the Reports page is for.
- */
 export default async function DashboardPage() {
   await sweepMissedAppointments();
   const supabase = await createSupabaseServerClient();
 
-  // Clinic-local ("Africa/Harare") day boundaries, not the server
-  // process's own timezone (see lib/dates.ts) — otherwise "today" could
-  // be off by a couple of hours around midnight depending on where the
-  // app happens to be deployed.
   const { startIso: startOfToday, endIso: endOfToday } = getDayRange(todayKey());
   const [year, month] = todayKey().split("-").map(Number);
   const startOfMonth = `${year}-${String(month).padStart(2, "0")}-01`;
@@ -103,9 +92,6 @@ export default async function DashboardPage() {
       ? null
       : Math.round((completed / adherenceDenominator) * 100);
 
-  // Fixed, dashboard-appropriate ranges — a user-adjustable range lives
-  // on the Reports page, not here. 90 days buckets weekly
-  // (pickBucketGranularity), 12 months buckets monthly.
   const attendanceRange = resolveReportRange(todayKey(), "90d");
   const registrationRange = resolveReportRange(todayKey(), "12m");
   const [attendance, riskBySeverity, patientSummary] = await Promise.all([

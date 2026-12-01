@@ -1,11 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-/**
- * Groups a long form into scannable sections. Used by patient
- * registration/edit today; reuse this rather than a bespoke <Card>
- * wrapper wherever another multi-field form shows up (visit recording,
- * settings, etc.).
- */
 export function FormSection({
   title,
   description,

@@ -9,7 +9,6 @@ export interface PatientCardData {
   patient: PatientRow;
   pregnancy: PregnancyRow | null;
   chwName: string | null;
-  /** Every recorded visit — the template itself picks only the objective-vitals columns to print. */
   visits: ClinicalVisitWithRecorder[];
   nextAppointmentDate: string | null;
   generatedAtIso: string;
@@ -25,7 +24,6 @@ function Field({ label, value }: { label: string; value: string }) {
   );
 }
 
-/** Weeks of gestation as of `atIso`, from LMP alone — plain obstetric arithmetic, never invented (same rule ancService follows for scheduling suggestions). Null when LMP isn't on file. */
 function gestationalWeeksAt(lmp: string | null, atIso: string): number | null {
   if (!lmp) return null;
   const lmpDate = new Date(`${lmp}T00:00:00Z`);
@@ -35,16 +33,6 @@ function gestationalWeeksAt(lmp: string | null, atIso: string): number | null {
   return days >= 0 ? Math.floor(days / 7) : null;
 }
 
-/**
- * The patient's printable ANC card, with no unnecessary sensitive
- * detail. Deliberately excludes `clinical_notes` (free-text
- * staff narrative) and risk_flags entirely (severity/reason are a
- * clinical judgement call for staff review, not something to hand a
- * patient on a card) — it prints exactly the objective measurements a
- * visit already produced (weight, BP, fundal height, FHR, Hb), the same
- * five fields the configurable risk-rules engine (riskService)
- * evaluates, and nothing about what those numbers might mean.
- */
 export function PatientCardDocument({
   clinicSettings,
   patient,

@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { nameField, optionalPhoneField } from "./rules";
 
-/** Matches scripts/seed.ts's own minimum — kept in one place would be nicer, but that script deliberately can't import from lib/ (see its own comment on server-only). */
 const password = z.string().min(8, "Password must be at least 8 characters.");
 
 export const createUserSchema = z.object({

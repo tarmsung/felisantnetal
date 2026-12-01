@@ -15,7 +15,6 @@ const REPORT_FILENAMES: Record<ReportPdfType, string> = {
   patients: "patient-summary-report.pdf",
 };
 
-/** Same type/preset/start/end params the Reports page itself uses (see app/(app)/reports/page.tsx) — this route just renders the identical range as a PDF instead of the on-screen view. */
 export async function GET(request: Request) {
   const user = await requireUser();
   const { searchParams } = new URL(request.url);
@@ -33,8 +32,6 @@ export async function GET(request: Request) {
 
   const buffer = await generateReportPdf(type, range.startKey, range.endKey, rangeLabel, user.full_name);
 
-  // NextResponse's BodyInit type doesn't accept a Node Buffer directly —
-  // a plain Uint8Array view over the same bytes satisfies it with no copy.
   return new NextResponse(new Uint8Array(buffer), {
     headers: {
       "Content-Type": "application/pdf",

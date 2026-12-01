@@ -1,40 +1,6 @@
-/**
- * One-time local bootstrap: creates the first administrator account so
- * there is a way to log in at all. Everything after that (more nurses,
- * more admins) is done through the in-app Users module — this script is
- * not how the clinic manages
- * staff day to day.
- *
- * Usage:
- *   1. Fill in .env.local (see .env.example) with your Supabase project's
- *      URL and SERVICE ROLE key (Project Settings -> API in the Supabase
- *      dashboard). The service role key is required here because
- *      creating an auth user needs the Admin API.
- *   2. Set SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD / SEED_ADMIN_NAME in
- *      .env.local (or pass them as environment variables inline).
- *   3. Run: npm run db:seed
- *
- * This script deliberately does NOT import lib/supabase/service.ts or
- * lib/services/userService.ts even though their logic overlaps with
- * what's below. Both of those carry an `import "server-only"` guard,
- * which resolves correctly only inside Next's own RSC bundler (it picks
- * the "react-server" export condition); run directly via tsx like this
- * script is, that condition is never set, so `server-only` always throws
- * "This module cannot be imported from a Client Component module" even
- * though nothing here is a Client Component. Rather than weaken that
- * guard for the real app, this script stays self-contained with its own
- * minimal copy of the service-client + user-creation logic.
- *
- * Uses relative imports rather than the project's "@/..." alias for the
- * same reason: tsx runs outside of Next's bundler, and relative paths
- * avoid depending on whether tsconfig path-alias resolution is picked up
- * for a bare script invocation.
- */
 import { config as loadEnv } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 
-// dotenv/config would only load ".env" — this project's convention
-// (matching Next.js's own env-file precedence) is ".env.local".
 loadEnv({ path: ".env.local" });
 import type { Database } from "../src/types/database";
 
@@ -110,8 +76,6 @@ async function main() {
     .single();
 
   if (profileError || !profile) {
-    // Roll back the orphaned auth user so re-running the script isn't
-    // blocked by a dangling email address with no profile.
     await supabase.auth.admin.deleteUser(created.user.id);
     console.error(`Failed to create user profile: ${profileError?.message ?? "unknown error"}`);
     process.exit(1);

@@ -3,14 +3,6 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { logAuditEvent, diffForAudit } from "@/lib/services/auditService";
 import type { ClinicSettingsRow } from "@/types/database";
 
-/**
- * The clinic_settings singleton row — a boolean
- * primary key defaulting to `true` guarantees exactly one row exists
- * (migration 0006's comment explains the trick). Any active staff
- * member can read it (the PDF module needs the clinic
- * name/address on every generated document); only an administrator can
- * write it (RLS clinic_settings_write/update, migration 0009).
- */
 export async function getClinicSettings(): Promise<ClinicSettingsRow | null> {
   const supabase = await createSupabaseServerClient();
   const { data } = await supabase.from("clinic_settings").select("*").eq("id", true).maybeSingle();

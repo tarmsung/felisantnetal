@@ -15,9 +15,6 @@ export async function createChwAction(
   _prevState: CreateChwActionState,
   formData: FormData,
 ): Promise<CreateChwActionState> {
-  // Belt-and-suspenders: RLS (chw_insert_admin) would reject this anyway,
-  // but failing fast here gives a clean error instead of a raw
-  // Postgres/PostgREST permission-denied message.
   const admin = await requireAdmin();
 
   const parsed = createChwSchema.safeParse({

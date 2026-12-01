@@ -15,20 +15,12 @@ export async function updatePatientAction(
 ): Promise<UpdatePatientActionResult> {
   const user = await requireUser();
 
-  // See patientOutputSchema's comment (patientSchemas.ts) — this
-  // receives already-transformed data, not raw form strings.
   const parsed = patientEditOutputSchema.safeParse(input);
   if (!parsed.success) {
     return { status: "error", message: parsed.error.issues[0]?.message ?? "Invalid input." };
   }
 
   try {
-    // The edit form always submits every field (it's a full form, not a
-    // selective patch), so `undefined` here means "the nurse left this
-    // blank" and must become `null` in the database — unlike the RPC
-    // path in registerPatient(), a plain object with `undefined` values
-    // would have those keys silently dropped by JSON.stringify and the
-    // existing value would stick around unchanged, which is wrong here.
     await updatePatient(
       patientId,
       pregnancyId,

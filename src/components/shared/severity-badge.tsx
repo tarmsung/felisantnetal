@@ -8,7 +8,6 @@ const CONFIG: Record<RiskSeverity, { label: string; tone: "info" | "warning" | "
   critical: { label: "Critical", tone: "destructive" },
 };
 
-/** Severity as configured on the clinical_rules row that raised the flag — never a diagnosis, just how the rule was set up. */
 export function SeverityBadge({ severity, className }: { severity: RiskSeverity; className?: string }) {
   const config = CONFIG[severity];
   return <StatusBadge label={config.label} tone={config.tone} className={className} />;

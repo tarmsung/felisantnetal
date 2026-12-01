@@ -10,13 +10,6 @@ type TimelineEntry =
   | { kind: "flag_raised"; timestamp: string; flag: RiskFlagRow }
   | { kind: "flag_resolved"; timestamp: string; flag: RiskFlagRow };
 
-/**
- * A reverse-chronological narrative combining what the structured "ANC
- * Visits" and "Risk Flags" tabs show as data — read-only, nothing to
- * action here. Distinct from those two tabs on purpose: this is the
- * "what actually happened, in order" view a nurse handing off a case
- * would want, not another table of the same rows.
- */
 export function PatientClinicalHistory({
   visits,
   flags,

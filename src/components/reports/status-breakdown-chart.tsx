@@ -20,7 +20,6 @@ const STATUS_COLORS: Record<AppointmentStatus, string> = {
   rescheduled: "var(--warning)",
 };
 
-/** Donut, not a bare pie — the center gap leaves room for the legend below to carry the text label every slice needs anyway (never color alone). */
 export function StatusBreakdownChart({
   data,
 }: {
@@ -53,9 +52,6 @@ export function StatusBreakdownChart({
             ))}
           </Pie>
           <Tooltip
-            // recharts' Formatter generic can't be satisfied with a plain
-            // arrow function typed against our actual payload shape — cast
-            // through `never` rather than fight its inference here.
             formatter={((value: number, _name: unknown, item: { payload: { status: AppointmentStatus } }) => [
               value,
               STATUS_LABELS[item.payload.status],

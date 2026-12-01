@@ -3,20 +3,6 @@ import { runReminderSweep } from "@/lib/services/notificationService";
 
 export const runtime = "nodejs";
 
-/**
- * The WhatsApp reminder job (see notificationService.runReminderSweep's
- * comment). This app has no built-in scheduler — trigger this on an
- * external schedule (system cron, a hosting platform's scheduled
- * trigger, GitHub Actions' `schedule` event, etc.) with e.g.:
- *
- *   curl -X POST https://your-app/api/cron/reminders \
- *     -H "Authorization: Bearer $CRON_SECRET"
- *
- * CRON_SECRET (.env.example) is the only thing standing between this
- * and an arbitrary public request being able to trigger WhatsApp sends
- * — this route deliberately does NOT use requireUser()/requireAdmin(),
- * since a cron trigger has no staff session to check.
- */
 export async function POST(request: Request) {
   const expected = process.env.CRON_SECRET;
   if (!expected) {

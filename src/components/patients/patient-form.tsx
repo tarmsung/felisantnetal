@@ -74,21 +74,6 @@ export function PatientForm({
   serverError,
   mode = "register",
 }: PatientFormProps & { mode?: "register" | "edit" }) {
-  // patientFormSchema's input type (raw form strings) differs from its
-  // output type (transformed — "" -> undefined, numeric strings -> numbers).
-  // Every combination of explicit useForm generics + zodResolver/
-  // standardSchemaResolver we tried produced the same downstream error —
-  // react-hook-form's own Control/ControllerProps types default their
-  // context generic to `any`, and no resolver-inferred instantiation
-  // (whether its context came out `unknown` or an explicit `any`) was
-  // structurally accepted in that slot, down to TS calling two
-  // identically-shaped Control<> instantiations "unrelated" (TS2719).
-  // Rather than fight generic inference across two libraries, useForm is
-  // typed with the schema's raw (pre-transform) shape only, and the one
-  // resolver cast below documents the single spot where the real
-  // runtime type (post-transform) diverges from what TS is told it is —
-  // corrected immediately after by the matching cast in handleSubmit.
-  // Clinic-local "today" — drives the date inputs' min/max so impossible dates can't even be picked.
   const today = todayKey();
   const form = useForm<PatientFormValues>({
     resolver: standardSchemaResolver(mode === "edit" ? patientEditFormSchema : patientFormSchema) as unknown as Resolver<PatientFormValues>,
@@ -167,12 +152,6 @@ export function PatientForm({
                 <Select value={field.value} onValueChange={field.onChange}>
                   <FormControl>
                     <SelectTrigger className="w-full">
-                      {/*
-                        Base UI's Select.Value doesn't derive a label from
-                        the matching Select.Item automatically — it shows
-                        the raw value unless given a render function (see
-                        node_modules/@base-ui/react/select/value/SelectValue.d.ts).
-                      */}
                       <SelectValue>
                         {(value: string) => {
                           const chw = chws.find((c) => c.id === value);

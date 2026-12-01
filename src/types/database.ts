@@ -1,24 +1,3 @@
-/**
- * Hand-written types mirroring the SQL schema in /supabase/migrations.
- *
- * Once a live Supabase project is linked, these can be regenerated with
- * `supabase gen types typescript --linked > src/types/database.ts` — do
- * that periodically to catch drift, but keep the shape (Database ->
- * public -> Tables/Enums) the same so the rest of the app doesn't need
- * to change.
- *
- * IMPORTANT: every type below is declared with `type X = {...}`, never
- * `interface X {...}` — including the row types, not just `Database`
- * itself. `supabase-js`/`postgrest-js` resolve `.from(table).insert(...)`
- * through a chain of conditional/indexed-access types, and an
- * `interface` anywhere in that chain (even a plain flat one used only as
- * a `Row`/`Insert` type) makes that resolution collapse to `never` —
- * `.select()` degrades silently (property access on `never` doesn't
- * error), but `.insert()`/`.update()` fail hard with a confusing
- * "does not exist in type 'never[]'" error. `supabase gen types` always
- * emits `type`, never `interface`, for exactly this reason — match it.
- */
-
 export type UserRole = "administrator" | "nurse";
 export type UserStatus = "active" | "inactive";
 export type ChwStatus = "active" | "inactive";
@@ -244,19 +223,6 @@ export type NotificationSettingsRow = {
   updated_at: string;
 };
 
-/**
- * Shaped to satisfy @supabase/postgrest-js's GenericSchema constraint
- * (Tables + Views + Functions at the schema level; Row + Insert + Update
- * + Relationships per table) so `.from(...)`/`.select(...)`/`.insert(...)`
- * infer real types instead of silently collapsing to `never`. There are
- * no Views yet, and no table's Relationships are modeled (we don't do
- * embedded/joined `.select()` calls yet) — `[]` for Relationships and
- * `Record<string, never>` for Views are accurate placeholders for "none
- * defined", not shortcuts. Functions lists each Postgres function the
- * app calls via `.rpc(...)` (currently just register_patient, migration
- * 0011) with its real Args/Returns shape — add new ones here as they're
- * added as migrations.
- */
 type Table<Row, Insert, Update = Partial<Row>> = {
   Row: Row;
   Insert: Insert;

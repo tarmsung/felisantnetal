@@ -31,10 +31,6 @@ export function PatientVisits({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
 
-  // VisitDetailSheet is shared with the clinic-wide /visits table, which
-  // needs patient_full_name/number/risk_status per row — supplied here
-  // from props already in scope rather than a second query, since every
-  // row on this tab is for the same patient.
   const listRows: ClinicalVisitListRow[] = visits.map((visit) => ({
     ...visit,
     patient_full_name: patientName,

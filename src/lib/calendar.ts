@@ -1,9 +1,3 @@
-/**
- * Pure calendar math for the appointments calendar.
- * Every boundary is computed in clinic-local time (see lib/dates.ts) —
- * "today" and day/week/month boundaries must reflect Harare's calendar,
- * not the server process's or a distant viewer's.
- */
 import { addDaysToIsoDate, clinicLocalDateTimeToIso, clinicDateKey } from "@/lib/dates";
 
 export type CalendarView = "day" | "week" | "month";
@@ -13,7 +7,6 @@ export interface DateRange {
   endIso: string;
 }
 
-/** [start, end) in clinic-local time for a single day. */
 export function getDayRange(dateKey: string): DateRange {
   const nextDay = addDaysToIsoDate(dateKey, 1) ?? dateKey;
   return {
@@ -22,10 +15,9 @@ export function getDayRange(dateKey: string): DateRange {
   };
 }
 
-/** Sunday-to-Saturday week containing dateKey, as a [start, end) clinic-local range plus each day's key. */
 export function getWeekRange(dateKey: string): DateRange & { days: string[] } {
   const [year, month, day] = dateKey.split("-").map(Number);
-  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay(); // 0 = Sunday
+  const weekday = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
   const sunday = addDaysToIsoDate(dateKey, -weekday) ?? dateKey;
   const days = Array.from({ length: 7 }, (_, i) => addDaysToIsoDate(sunday, i) ?? sunday);
   const nextSunday = addDaysToIsoDate(sunday, 7) ?? sunday;
@@ -37,7 +29,6 @@ export function getWeekRange(dateKey: string): DateRange & { days: string[] } {
   };
 }
 
-/** The full weeks (Sun-Sat) needed to display dateKey's month, as a [start, end) clinic-local range plus a week-by-week day grid. */
 export function getMonthRange(dateKey: string): DateRange & { weeks: string[][] } {
   const [year, month] = dateKey.split("-").map(Number);
   const firstOfMonth = `${year}-${String(month).padStart(2, "0")}-01`;

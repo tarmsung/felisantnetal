@@ -7,15 +7,6 @@ import { getNotificationProvider, renderTemplate, formatPhoneForWhatsapp } from 
 import { formatClinicDateTime } from "@/lib/dates";
 import type { Database, NotificationSettingsRow, NotificationTemplateRow } from "@/types/database";
 
-/**
- * Covers both the *configuration* side of notifications (message
- * template text and timing/retry settings, which an administrator can
- * see and adjust independently of anything actually being sent) and
- * the sending side, via the WhatsApp facade in
- * lib/services/notifications/ (a swappable provider interface) used by
- * the two functions below.
- */
-
 export async function listNotificationTemplates(): Promise<NotificationTemplateRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.from("notification_templates").select("*").order("template_key");
@@ -142,23 +133,6 @@ async function recordFailedAttempt(
   return { success: false, error: errorMessage };
 }
 
-/**
- * Sends (or records why it couldn't send) one appointment's reminder.
- * Shared by two very differently-privileged callers, which is why the
- * client is a parameter rather than constructed inside this function:
- *   - the manual "Send reminder now" action — a real staff member is
- *     acting, so the ordinary RLS-scoped client is correct and
- *     sufficient (reminders_insert's RLS policy already allows any
- *     active staff member to do this).
- *   - the cron sweep (runReminderSweep, below) — no staff session
- *     exists at all, so it must use the service-role client; migration
- *     0009's reminders RLS policy comment says this explicitly ("The
- *     cron job writes as service_role, which bypasses RLS entirely").
- *
- * `actingUserId` is null for the cron path, attributed the same way
- * appointmentService.sweepMissedAppointments attributes its own
- * system-initiated audit entries.
- */
 export async function sendReminderForAppointment(
   supabase: SupabaseClient<Database>,
   appointmentId: string,
@@ -276,23 +250,6 @@ export interface ReminderSweepResult {
   skipped: number;
 }
 
-/**
- * The scheduled reminder job. Meant to be called from
- * src/app/api/cron/reminders/route.ts on an external schedule (system
- * cron, a hosting platform's scheduled trigger, etc. — this app has no
- * built-in scheduler of its own).
- *
- * Two passes over `appointments` (not `reminders` — reminder_status on
- * the appointment itself is the authoritative "does this still need
- * one" signal, kept in sync by every function above and by
- * appointmentService's cancel/complete/mark-missed/reschedule paths):
- *   1. Newly due: status still 'scheduled', reminder_status still
- *      'pending', scheduled within the configured reminder window.
- *   2. Retries: reminder_status 'failed', still 'scheduled' and still
- *      in the future (no point retrying for a visit that already
- *      passed), under retry_max_attempts, and past retry_backoff_minutes
- *      since the last attempt.
- */
 export async function runReminderSweep(): Promise<ReminderSweepResult> {
   const supabase = createSupabaseServiceClient();
   const { data: settings } = await supabase.from("notification_settings").select("*").eq("id", true).maybeSingle();

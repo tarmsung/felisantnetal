@@ -1,18 +1,3 @@
--- Migration 0011: register_patient()
---
--- Registering a patient always creates two rows — patients and its first
--- pregnancies episode — and both must succeed or neither should. A
--- plain pair of sequential REST inserts from the app can't guarantee
--- that (a failed second insert would leave an orphaned patient with no
--- pregnancy record), so this wraps both in one Postgres function, which
--- Postgres runs as a single transaction for free.
---
--- Deliberately NOT `security definer`: it runs as whoever calls it, so
--- the patients_insert / pregnancies_insert RLS policies (migration 0009)
--- still apply exactly as if the two inserts had been made directly —
--- this function does not grant any privilege beyond what the caller
--- already has.
-
 create or replace function public.register_patient(
   p_full_name text,
   p_national_id text,

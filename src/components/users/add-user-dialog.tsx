@@ -31,7 +31,6 @@ const ROLE_OPTIONS: { value: UserRole; label: string }[] = [
   { value: "administrator", label: "Administrator" },
 ];
 
-/** Self-triggering dialog, same shell+remount pattern as AddAppointmentDialog/RecordVisitDialog. */
 export function AddUserDialog() {
   const [open, setOpen] = useState(false);
   const [sessionId, setSessionId] = useState(0);
@@ -55,14 +54,6 @@ export function AddUserDialog() {
 }
 
 function AddUserForm({ onClose }: { onClose: () => void }) {
-  // UsersPage (src/app/(app)/users/page.tsx) is a Server Component, so
-  // unlike AddAppointmentDialog's onCreated prop (wired by a client
-  // parent to its own router.refresh()), there's no client closure a
-  // Server Component page could pass in here — this dialog refreshes
-  // itself instead. Found live (E2E): without this, the
-  // new row genuinely didn't appear until a manual reload, since
-  // `listUsers()` only runs once, at the Server Component's initial
-  // render.
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | undefined>();

@@ -10,7 +10,6 @@ const REPORT_TYPES: { key: string; label: string }[] = [
   { key: "patients", label: "Patient Summary" },
 ];
 
-/** Switches which report is shown while preserving the current date-range params — same URL-param-driven pattern as calendar-nav.tsx's view switcher. */
 export function ReportTypeNav({ activeType }: { activeType: string }) {
   const router = useRouter();
   const pathname = usePathname();

@@ -1,13 +1,5 @@
 name: CI
 
-# Runs everything that doesn't need a real Supabase project —
-# lint, typecheck, unit tests (Vitest, pure logic only, no live network
-# calls), and a production build. Deliberately does NOT run the
-# Playwright E2E suite here: those tests exercise a real hosted Supabase
-# project end to end (see playwright.config.ts), and this clinic's data is not something to touch from an
-# automated, unattended workflow on every push. Run `npm run test:e2e`
-# locally, pointed at a project you're comfortable seeding and cleaning
-# up against, before a release.
 on:
   push:
     branches: [main, master]
@@ -33,12 +25,6 @@ jobs:
 
       - run: npm run test
 
-      # NEXT_PUBLIC_* values are compiled into the client bundle, but the
-      # build itself doesn't need them to be real — no page in this app
-      # is statically prerendered against live Supabase data (see the
-      # Route column of `npm run build`'s own output: everything data-
-      # dependent is "ƒ" / server-rendered on demand, not "○" / static),
-      # so placeholder values are enough to prove the build compiles.
       - run: npm run build
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://ci-placeholder.supabase.co

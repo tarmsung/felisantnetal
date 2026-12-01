@@ -1,7 +1,3 @@
-# Keep secrets and bulk out of the Docker build context. Without this,
-# the Dockerfile's `COPY . .` would copy .env.local (including
-# SUPABASE_SERVICE_ROLE_KEY) into a build layer, plus every local
-# node_modules/.next that's about to be rebuilt anyway.
 .env*
 !.env.example
 .git
@@ -19,6 +15,4 @@ e2e
 *.docx
 *.pdf
 
-# whatsapp-service is its own image (see docker-compose.yml) — and its
-# auth_info holds live WhatsApp session credentials.
 whatsapp-service

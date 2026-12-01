@@ -8,18 +8,6 @@ import {
   optionalPhoneField,
 } from "./rules";
 
-/**
- * What's actually required to submit vs. what the form merely
- * *captures* are two different things (it's easy to over-assume
- * required fields). Full name and EDD are non-negotiable — you can't
- * identify a patient or schedule ANC without them. Community health
- * worker is required because missed-visit follow-up and the field
- * worker dashboards depend on it being set at registration, not
- * backfilled. National ID and phone are present on the form but
- * optional — plenty of real patients, especially in this setting,
- * won't have a national ID on hand at registration, and hard-blocking
- * on it would get in the way of real clinic use.
- */
 const optionalText = (max: number) =>
   z
     .string()
@@ -48,12 +36,6 @@ const optionalInt = (max: number, min = 0) =>
       message: `Enter a whole number between ${min} and ${max}.`,
     });
 
-/**
- * Cross-field rules shared by the form schema (browser) and the output
- * schema (server) — a rule only the form enforced could be skipped by
- * calling the server action directly. Dates are checked against "today"
- * in the clinic's timezone (rules.ts), not the machine's.
- */
 function patientRefiner(mode: "register" | "edit") {
   return (
     d: { date_of_birth?: string; lmp?: string; edd?: string; gravida?: number; para?: number },
@@ -74,7 +56,6 @@ function patientRefiner(mode: "register" | "edit") {
   };
 }
 
-/** Field-level rules only — kept separate because Zod can't `.pick()` a schema that already carries a cross-field refinement (see duplicateCheckSchema). */
 const patientBaseSchema = z.object({
   full_name: nameField("Full name"),
   national_id: optionalNationalIdField(),
@@ -98,37 +79,12 @@ const patientBaseSchema = z.object({
   gestational_information: optionalText(2000),
 });
 
-/** Registering a new patient/pregnancy — every rule, including "not too long ago" (rules.ts checkPatientDates). */
 export const patientFormSchema = patientBaseSchema.superRefine(patientRefiner("register"));
-/** Editing an existing patient — same rules minus the recency ones, so a past-due mother's record stays editable. */
 export const patientEditFormSchema = patientBaseSchema.superRefine(patientRefiner("edit"));
 
-/** Parsed/transformed shape — what services and server actions receive. */
 export type PatientFormInput = z.infer<typeof patientFormSchema>;
-/** Raw shape react-hook-form works with (before zod's transforms run). */
 export type PatientFormValues = z.input<typeof patientFormSchema>;
 
-/**
- * Server actions receive an already-transformed PatientFormInput
- * object (numbers as numbers, blanks as undefined) — not raw form
- * strings — because the client calls the server action directly with
- * structured data rather than posting FormData (see
- * app/(app)/patients/new/actions.ts for why). Re-validating with
- * patientFormSchema itself would be wrong here: its `gravida`/`para`
- * fields start from `z.string()` and reject an actual number outright.
- * This schema validates the OUTPUT shape's own rules directly, so the
- * server never blindly trusts the client without also never rejecting
- * legitimately-already-parsed data.
- *
- * Structurally this matches PatientFormInput field-for-field, but isn't
- * declared `satisfies z.ZodType<PatientFormInput>` — zod's inferred type
- * for a plain `.optional()` field is an optional key (`field?:`), while
- * patientFormSchema's transform-chained fields infer as a required key
- * typed `T | undefined`. Both mean the same thing at runtime; TS treats
- * them as distinct enough that the two don't unify under `satisfies`.
- * Callers that hand `parsed.data` to a PatientFormInput-typed parameter
- * cast it, documented at each call site.
- */
 const patientOutputBase = z
   .object({
   full_name: nameField("Full name"),

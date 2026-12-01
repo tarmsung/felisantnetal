@@ -18,21 +18,6 @@ export type RegisterPatientActionResult =
   | { status: "error"; message: string }
   | { status: "success"; patientId: string };
 
-/**
- * Called directly from the client form component (not bound as a
- * `<form action>`) so react-hook-form can own client-side validation
- * and structured field state; the server still re-validates before
- * touching the database — a client bypass can skip the UI, not the
- * rule. Re-validation uses patientOutputSchema, not patientFormSchema:
- * what arrives here is already-transformed data (a real `number` for
- * gravida, not the form's raw string), and patientFormSchema's fields
- * are built to validate/transform *from* raw strings — see that
- * schema's own comment for why re-running it here would be wrong.
- *
- * `skipDuplicateCheck` is how the UI's "Register anyway" button
- * resubmits after the nurse has seen the potential-duplicate warning
- * and chosen to proceed.
- */
 export async function registerPatientAction(
   input: PatientFormInput,
   skipDuplicateCheck: boolean,
@@ -68,8 +53,6 @@ export async function registerPatientAction(
   }
 
   try {
-    // See patientOutputSchema's comment: same fields, TS just infers
-    // optional-key vs required-key-with-undefined differently.
     const { patientId } = await registerPatient(
       parsed.data as unknown as PatientFormInput,
       user.id,

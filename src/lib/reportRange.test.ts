@@ -8,7 +8,7 @@ import {
   enumerateMonthStarts,
 } from "./reportRange";
 
-const TODAY = "2026-08-22"; // a Saturday
+const TODAY = "2026-08-22";
 
 describe("resolveReportRange", () => {
   it("defaults to the last 30 days, inclusive of today", () => {
@@ -48,8 +48,8 @@ describe("resolveReportRange", () => {
 
 describe("startOfWeekKey / startOfMonthKey", () => {
   it("finds the Sunday of the week containing a date", () => {
-    expect(startOfWeekKey("2026-08-22")).toBe("2026-08-16"); // Saturday -> preceding Sunday
-    expect(startOfWeekKey("2026-08-16")).toBe("2026-08-16"); // already Sunday
+    expect(startOfWeekKey("2026-08-22")).toBe("2026-08-16");
+    expect(startOfWeekKey("2026-08-16")).toBe("2026-08-16");
   });
 
   it("finds the 1st of the month", () => {

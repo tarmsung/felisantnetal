@@ -10,13 +10,6 @@ const optionalText = (max: number) =>
     .or(z.literal(""))
     .transform((v) => (v ? v : undefined));
 
-/**
- * Matches <input type="datetime-local"> — see lib/dates.ts for the
- * clinic-timezone conversion this feeds into — and must also be a REAL
- * date/time that hasn't already passed and isn't absurdly far ahead
- * (rules.ts checkAppointmentDateTime): the format regex alone accepted
- * 2026-02-31T09:00 and any time in the past.
- */
 const localDateTime = z
   .string()
   .trim()

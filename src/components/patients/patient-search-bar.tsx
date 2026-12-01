@@ -5,12 +5,6 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
-/**
- * Debounced (300ms) so we're not firing a server round-trip per
- * keystroke. Search itself runs server-side against indexed columns
- * (see patientService.searchPatients) rather than loading every
- * patient record into the frontend and filtering there.
- */
 export function PatientSearchBar() {
   const router = useRouter();
   const pathname = usePathname();

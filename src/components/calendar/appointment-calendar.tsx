@@ -48,12 +48,6 @@ export function AppointmentCalendar({
   weekDays?: string[];
 }) {
   const router = useRouter();
-  // Holding just the id and deriving the row from the (server-refreshed)
-  // `appointments` prop — rather than a copy of the row itself — means
-  // an in-sheet action (add note, mark completed, ...) shows up in the
-  // still-open sheet immediately after router.refresh() re-renders this
-  // page with fresh data, with no extra effect needed to keep a second
-  // copy in sync.
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const selected = appointments.find((a) => a.id === selectedId) ?? null;

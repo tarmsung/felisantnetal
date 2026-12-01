@@ -2,14 +2,6 @@ import "server-only";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { CommunityHealthWorkerRow } from "@/types/database";
 
-/**
- * Deliberately thin — CHWs don't log in and don't have their own module
- * of business rules yet, they're mainly a lookup used by patient
- * registration. RLS (chw_select / chw_insert_admin, migration 0009)
- * still does the real access control: any active staff member can list
- * them, only an administrator can create one.
- */
-
 export async function listActiveCommunityHealthWorkers(): Promise<
   CommunityHealthWorkerRow[]
 > {

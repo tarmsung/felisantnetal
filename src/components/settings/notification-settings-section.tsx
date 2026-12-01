@@ -63,9 +63,6 @@ function WhatsAppConnectionCard() {
       if (!cancelled) setStatus(result);
     }
     poll();
-    // Only worth polling while unpaired (waiting for a QR scan) — once
-    // connected, this card only changes when an admin explicitly logs
-    // out, which already refetches itself below.
     const interval = status?.connected ? null : setInterval(poll, 4000);
     return () => {
       cancelled = true;
@@ -117,7 +114,7 @@ function WhatsAppConnectionCard() {
               scan this code.
             </p>
             {status.qr ? (
-              // eslint-disable-next-line @next/next/no-img-element -- a data: URL, not an optimizable remote image
+              // eslint-disable-next-line @next/next/no-img-element
               <img src={status.qr} alt="WhatsApp pairing QR code" className="h-56 w-56 rounded-md border border-border" />
             ) : (
               <p className="text-sm text-muted-foreground">Waiting for a QR code from the service…</p>

@@ -17,7 +17,6 @@ export function PatientTabs({
   clinicalHistory: React.ReactNode;
   riskFlags: React.ReactNode;
   documents: React.ReactNode;
-  /** Omitted entirely (not just empty) for non-administrators — RLS hides the underlying data too. */
   auditHistory?: React.ReactNode;
 }) {
   return (

@@ -35,12 +35,6 @@ interface SelectedPatient {
 
 export function HighRiskTable({ rows }: { rows: HighRiskPatientRow[] }) {
   const router = useRouter();
-  // Deliberately NOT derived from `rows` by id (unlike the pattern
-  // elsewhere): resolving a patient's last active flag makes
-  // them drop out of `rows` entirely on refresh (they're no longer
-  // high-risk), which is the expected, successful outcome here — not
-  // staleness to guard against. Captured directly at click time so the
-  // sheet's header keeps showing who it's about after that refresh.
   const [selected, setSelected] = useState<SelectedPatient | null>(null);
   const [open, setOpen] = useState(false);
   const [flags, setFlags] = useState<RiskFlagRow[] | null>(null);

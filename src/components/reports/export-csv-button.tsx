@@ -3,7 +3,6 @@
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/** Escapes a single CSV field per RFC 4180: wrap in quotes if it contains a comma, quote, or newline; double any embedded quotes. */
 function csvField(value: string | number): string {
   const str = String(value);
   return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
@@ -19,14 +18,6 @@ function toCsv(rows: Array<Record<string, string | number>>): string {
   return lines.join("\n");
 }
 
-/**
- * Generic CSV export for any report table already fetched server-side
- * and handed to this client component as flat rows — no extra round
- * trip to re-fetch the same data just to format it. Standard
- * client-side download (Blob + a temporary <a download>), unrelated to
- * the Artifact viewer's sandboxed-download restriction — this is a
- * normal feature of the deployed app, not an Artifact preview.
- */
 export function ExportCsvButton({
   filename,
   rows,

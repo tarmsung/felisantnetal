@@ -12,7 +12,6 @@ interface SimplePaginationProps {
   buildHref: (page: number) => string;
 }
 
-/** Prev/next + "Page X of Y" — plain server-rendered links, no client JS needed. */
 export function SimplePagination({ page, totalPages, buildHref }: SimplePaginationProps) {
   if (totalPages <= 1) return null;
 

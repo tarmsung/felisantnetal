@@ -1,18 +1,9 @@
--- Migration 0006: configurable clinical & operational settings
---
--- IMPORTANT: this migration intentionally does NOT seed real clinical
--- thresholds or gestational-week timings. Medical thresholds and
--- clinical guidelines are never invented in code: those values must come
--- from the clinic's approved guideline and be entered by an administrator
--- through Settings. Default rows are inserted in migration 0010 with
--- is_active = false and NULL thresholds until that happens.
-
 create table public.anc_schedule_templates (
   id uuid primary key default gen_random_uuid(),
   visit_number integer not null unique,
-  visit_key text not null unique, -- e.g. 'anc_visit_1'; referenced loosely by appointments.appointment_type
+  visit_key text not null unique,
   label text not null,
-  recommended_gestational_week integer, -- NULL until an administrator configures it
+  recommended_gestational_week integer,
   is_active boolean not null default true,
   notes text,
   updated_by uuid references public.users (id),
@@ -27,14 +18,14 @@ create table public.clinical_rules (
   id uuid primary key default gen_random_uuid(),
   rule_key text not null unique,
   label text not null,
-  field text not null, -- column on clinical_visits this rule evaluates, e.g. 'blood_pressure_systolic'
+  field text not null,
   operator public.rule_operator not null,
   threshold_min numeric,
   threshold_max numeric,
   severity public.risk_severity not null default 'medium',
   message text not null default 'Clinical review required.',
   version integer not null default 1,
-  is_active boolean not null default false, -- inactive until an administrator supplies approved thresholds
+  is_active boolean not null default false,
   created_by uuid references public.users (id),
   updated_by uuid references public.users (id),
   created_at timestamptz not null default now(),
@@ -58,9 +49,6 @@ create table public.notification_templates (
 
 comment on table public.notification_templates is
   'Editable by an administrator. Placeholders use {{snake_case}} tokens — see lib/services/notificationService.ts for the render step. Never include diagnosis, measurements or risk detail in a template body.';
-
--- Singleton settings tables: a boolean primary key defaulting to / checked
--- against `true` is a standard Postgres trick to guarantee exactly one row.
 
 create table public.clinic_settings (
   id boolean primary key default true check (id),

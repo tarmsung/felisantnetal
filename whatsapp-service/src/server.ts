@@ -12,14 +12,6 @@ if (!API_KEY) {
   process.exit(1);
 }
 
-/**
- * A liveness probe (this service's own Docker HEALTHCHECK, or an
- * orchestrator) has no API key and shouldn't need one just to confirm
- * the process is up — same reasoning as the main app's /api/health
- * being excluded from its own auth layer. Everything else requires it:
- * this service can send WhatsApp messages on the clinic's behalf, which
- * is not something to leave open on the network.
- */
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });

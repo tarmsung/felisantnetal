@@ -14,7 +14,7 @@ const PAGE_SIZE = 20;
 
 export interface SearchPatientsParams {
   query?: string;
-  page?: number; // 1-based
+  page?: number;
 }
 
 export interface SearchPatientsResult {
@@ -24,12 +24,6 @@ export interface SearchPatientsResult {
   pageSize: number;
 }
 
-/**
- * PostgREST's `.or()` takes a single comma/paren-delimited filter
- * string, so raw commas or parens in user input would silently break
- * (or maliciously extend) the filter. Patient names, numbers and phone
- * numbers never legitimately need those characters.
- */
 function sanitizeForOrFilter(value: string): string {
   return value.replace(/[,()]/g, " ").trim();
 }
@@ -82,9 +76,6 @@ export async function searchPatients({
     for (const chw of chwRows ?? []) chwNameById.set(chw.id, chw.full_name);
   }
 
-  // Latest EDD per patient, batched for the current page rather than
-  // N+1 queries. Pregnancies are ordered newest-first so the first
-  // occurrence per patient_id is the one to keep.
   const patientIds = rows.map((row) => row.id);
   const latestEddByPatientId = new Map<string, string | null>();
   if (patientIds.length > 0) {
@@ -114,11 +105,6 @@ export async function searchPatients({
   };
 }
 
-/**
- * Checks National ID, phone (either field), or exact Name + DOB
- * before creating a patient, and lets the caller decide whether to
- * proceed rather than silently creating a duplicate.
- */
 export async function checkDuplicatePatients(
   input: DuplicateCheckInput,
 ): Promise<PatientRow[]> {
@@ -162,11 +148,6 @@ export interface RegisterPatientResult {
   patientId: string;
 }
 
-/**
- * Creates the patient and its first pregnancy episode atomically via
- * the register_patient() Postgres function (migration 0011) — see that
- * migration's comment for why this isn't two sequential REST inserts.
- */
 export async function registerPatient(
   input: PatientFormInput,
   actingUserId: string,
@@ -238,7 +219,6 @@ export async function getCommunityHealthWorkerName(id: string | null): Promise<s
   return data?.full_name ?? null;
 }
 
-/** Most recent pregnancy episode — the one the profile page displays. */
 export async function getLatestPregnancy(patientId: string): Promise<PregnancyRow | null> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -253,12 +233,6 @@ export async function getLatestPregnancy(patientId: string): Promise<PregnancyRo
   return data;
 }
 
-// Deliberately built from the Row types (nullable columns), not from
-// PatientFormInput — the edit form always resubmits every field, so a
-// blank field must become `null` in the database. PatientFormInput's
-// `string | undefined` fields exist for the create flow, where
-// `undefined` is resolved to `null` right before the register_patient()
-// RPC call instead.
 export interface UpdatePatientInput {
   patient: Partial<
     Pick<
@@ -280,13 +254,6 @@ export interface UpdatePatientInput {
   >;
 }
 
-/**
- * Edits demographic/pregnancy data (available to both roles). This is
- * distinct from clinical_visits, which nurses cannot update at all
- * (see migration 0009) — patient demographics are expected to be
- * corrected/updated over the course of care, clinical measurements
- * are not.
- */
 export async function updatePatient(
   patientId: string,
   pregnancyId: string | null,
@@ -345,11 +312,6 @@ export interface PatientSummary {
   activeRiskFlags: number;
 }
 
-/**
- * Backs the profile header's summary cards. These are real queries
- * against appointments/clinical_visits/risk_flags — legitimately
- * all-zero on a fresh install, never hardcoded to look populated.
- */
 export async function getPatientSummary(patientId: string): Promise<PatientSummary> {
   await sweepMissedAppointments();
   const supabase = await createSupabaseServerClient();

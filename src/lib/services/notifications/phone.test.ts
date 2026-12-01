@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { formatPhoneForWhatsapp } from "./phone";
 
 describe("formatPhoneForWhatsapp", () => {
-  const cc = "263"; // Zimbabwe, this clinic's default
+  const cc = "263";
 
   it("returns null for an empty or non-numeric string", () => {
     expect(formatPhoneForWhatsapp("", cc)).toBeNull();

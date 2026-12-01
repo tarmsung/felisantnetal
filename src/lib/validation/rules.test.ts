@@ -46,12 +46,12 @@ describe("normalizeZimNationalId", () => {
     expect(normalizeZimNationalId("75-2061055-S-50")).toBe("75-2061055S50");
   });
   it("rejects what isn't a Zimbabwean ID shape", () => {
-    expect(normalizeZimNationalId("5819590177")).toBeNull(); // no letter
-    expect(normalizeZimNationalId("63-12345A42")).toBeNull(); // serial too short
-    expect(normalizeZimNationalId("63-12345678A42")).toBeNull(); // serial too long
-    expect(normalizeZimNationalId("63-123456AB42")).toBeNull(); // two letters
-    expect(normalizeZimNationalId("63-123456A4")).toBeNull(); // short tail
-    expect(normalizeZimNationalId("00-123456A42")).toBeNull(); // no district 00
+    expect(normalizeZimNationalId("5819590177")).toBeNull();
+    expect(normalizeZimNationalId("63-12345A42")).toBeNull();
+    expect(normalizeZimNationalId("63-12345678A42")).toBeNull();
+    expect(normalizeZimNationalId("63-123456AB42")).toBeNull();
+    expect(normalizeZimNationalId("63-123456A4")).toBeNull();
+    expect(normalizeZimNationalId("00-123456A42")).toBeNull();
     expect(normalizeZimNationalId("63-123456A00")).toBeNull();
     expect(normalizeZimNationalId("not an id")).toBeNull();
     expect(normalizeZimNationalId("")).toBeNull();
@@ -75,9 +75,9 @@ describe("normalizeZimPhone", () => {
     expect(normalizeZimPhone("0279 22 345")).toBe("027922345");
   });
   it("rejects wrong lengths, foreign prefixes and junk", () => {
-    expect(normalizeZimPhone("07712345")).toBeNull(); // mobile too short
-    expect(normalizeZimPhone("07712345678")).toBeNull(); // mobile too long
-    expect(normalizeZimPhone("0751234567")).toBeNull(); // 75 isn't an operator prefix
+    expect(normalizeZimPhone("07712345")).toBeNull();
+    expect(normalizeZimPhone("07712345678")).toBeNull();
+    expect(normalizeZimPhone("0751234567")).toBeNull();
     expect(normalizeZimPhone("0000000000")).toBeNull();
     expect(normalizeZimPhone("abcdefghij")).toBeNull();
     expect(normalizeZimPhone("")).toBeNull();
@@ -113,7 +113,7 @@ describe("checkPatientDates", () => {
     expect(r).toEqual([{ path: "date_of_birth", message: "Date of birth can't be in the future." }]);
   });
   it("rejects an implausible age, young or old", () => {
-    expect(checkPatientDates({ ...ok, date_of_birth: "2026-11-19" }, TODAY)[0].path).toBe("date_of_birth"); // a newborn
+    expect(checkPatientDates({ ...ok, date_of_birth: "2026-11-19" }, TODAY)[0].path).toBe("date_of_birth");
     expect(checkPatientDates({ ...ok, date_of_birth: "1850-01-01" }, TODAY)[0].message).toMatch(/check the year/);
     expect(checkPatientDates({ ...ok, date_of_birth: "2020-01-01" }, TODAY)[0].message).toMatch(/check the year/);
   });
@@ -141,7 +141,7 @@ describe("checkPatientDates", () => {
 });
 
 describe("checkAppointmentDateTime", () => {
-  const NOW = Date.parse("2026-11-23T10:00:00Z"); // 12:00 clinic time
+  const NOW = Date.parse("2026-11-23T10:00:00Z");
   it("accepts a sensible future slot, and 'right now' within the grace window", () => {
     expect(checkAppointmentDateTime("2026-12-01T09:00", NOW)).toBeNull();
     expect(checkAppointmentDateTime("2026-11-23T11:55", NOW)).toBeNull();
@@ -168,7 +168,7 @@ describe("checkVisitDate", () => {
 });
 
 describe("checkPatientDates — edit mode", () => {
-  const pastDue = { date_of_birth: "1995-03-21", lmp: "2026-01-01", edd: "2026-10-08" }; // due 6 weeks ago
+  const pastDue = { date_of_birth: "1995-03-21", lmp: "2026-01-01", edd: "2026-10-08" };
   it("blocks registering a pregnancy whose due date is long past", () => {
     expect(checkPatientDates(pastDue, TODAY, "register").map((i) => i.path)).toEqual(["lmp", "edd"]);
   });
@@ -187,9 +187,9 @@ describe("checkAgeVsGravida", () => {
     expect(checkAgeVsGravida("2016-11-23", 7, TODAY)).toMatch(/7 pregnancies at age 10 isn't possible/);
   });
   it("allows plausible combinations", () => {
-    expect(checkAgeVsGravida("2014-11-01", 1, TODAY)).toBeNull(); // 12, first pregnancy
-    expect(checkAgeVsGravida("1990-01-01", 7, TODAY)).toBeNull(); // 36, grand multipara
-    expect(checkAgeVsGravida(undefined, 7, TODAY)).toBeNull(); // DOB unknown: nothing to compare
+    expect(checkAgeVsGravida("2014-11-01", 1, TODAY)).toBeNull();
+    expect(checkAgeVsGravida("1990-01-01", 7, TODAY)).toBeNull();
+    expect(checkAgeVsGravida(undefined, 7, TODAY)).toBeNull();
   });
   it("allows one pregnancy at 12 and one more per year", () => {
     expect(maxGravidaForAge(12)).toBe(1);

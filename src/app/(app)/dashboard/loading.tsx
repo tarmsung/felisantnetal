@@ -1,11 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardHeader, CardContent } from "@/components/ui/card";
 
-/**
- * The dashboard runs several live aggregate queries and renders four
- * charts on every load — Next's file-based loading UI shows this
- * instantly on navigation instead of a blank page for that stretch.
- */
 export default function DashboardLoading() {
   return (
     <div className="flex flex-col gap-6">

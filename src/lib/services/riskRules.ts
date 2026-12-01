@@ -1,22 +1,5 @@
 import type { ClinicalRuleRow, ClinicalVisitRow } from "@/types/database";
 
-/**
- * The pure half of the clinical rules engine — no I/O, no "server-only"
- * (unlike riskService.ts, which owns the Supabase reads/writes and
- * imports this). Split out specifically so it's directly unit-testable
- * the same way lib/dates.ts and lib/calendar.ts are — see
- * riskService.test.ts.
- *
- * Threshold convention (an implementation decision): for the
- * single-sided operators (lt/lte/gt/gte), `threshold_min` is read as
- * *the* configured cutoff value — `threshold_max` is ignored for those.
- * Both thresholds together only matter for the two-sided operators
- * (between/outside). A rule missing the threshold(s) its operator needs
- * simply never triggers (fails safe) rather than throwing, since that's
- * an administrator misconfiguration, not a data problem with the visit
- * being recorded.
- */
-
 const CLINICAL_FIELDS = [
   "weight_kg",
   "blood_pressure_systolic",
@@ -41,7 +24,7 @@ function extractFieldValue(visit: EvaluableVisit, field: string): number | null 
 
 export function evaluateRule(rule: ClinicalRuleRow, visit: EvaluableVisit): boolean {
   const value = extractFieldValue(visit, rule.field);
-  if (value == null) return false; // measurement not taken this visit — nothing to evaluate
+  if (value == null) return false;
 
   switch (rule.operator) {
     case "lt":

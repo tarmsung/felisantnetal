@@ -11,7 +11,6 @@ export interface AppointmentListRow extends AppointmentRow {
   patient_risk_status: RiskStatus;
 }
 
-/** Every visit_number already claimed by an appointment for this pregnancy (any status) — feeds ancService.suggestNextVisit. */
 export async function getUsedVisitNumbers(pregnancyId: string): Promise<number[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -26,13 +25,6 @@ export async function getUsedVisitNumbers(pregnancyId: string): Promise<number[]
     .filter((n): n is number => n != null);
 }
 
-/**
- * Batch-attaches patient display info to a page of appointments — the
- * same "fetch the page, then one follow-up `.in()` query for the
- * lookups" pattern as patientService's CHW-name attachment, avoiding
- * both a per-row query and relying on postgrest embedding (which our
- * Database type doesn't model — see types/database.ts).
- */
 async function attachPatientInfo(rows: AppointmentRow[]): Promise<AppointmentListRow[]> {
   if (rows.length === 0) return [];
   const supabase = await createSupabaseServerClient();
@@ -57,16 +49,6 @@ async function attachPatientInfo(rows: AppointmentRow[]): Promise<AppointmentLis
   });
 }
 
-/**
- * Missed-appointment detection: marks past-due scheduled appointments
- * as missed. Called opportunistically at the top of the
- * calendar/missed-visits/summary read paths below so `status` stays
- * accurate without a scheduled job (the cron route only handles
- * reminders). Attributed to no user
- * (`user_id: null`) in the audit log — RLS's audit_logs_insert policy
- * explicitly allows that for system-initiated entries — since no staff
- * member actually took this action.
- */
 export async function sweepMissedAppointments(): Promise<number> {
   const supabase = await createSupabaseServerClient();
   const nowIso = new Date().toISOString();
@@ -83,12 +65,6 @@ export async function sweepMissedAppointments(): Promise<number> {
     return 0;
   }
 
-  // Best-effort, separate from the update above: an appointment that
-  // already passed with no reminder ever sent no longer needs one.
-  // Deliberately scoped to reminder_status = 'pending' only —
-  // a reminder that already went out ('sent'/'delivered') or failed
-  // stays as-is, since that's real delivery history worth keeping, not
-  // something this sweep should silently overwrite.
   await supabase
     .from("appointments")
     .update({ reminder_status: "not_applicable" })
@@ -159,7 +135,6 @@ export interface MissedAppointmentFilters {
   minDaysOverdue?: number;
   riskStatus?: RiskStatus;
   createdBy?: string;
-  /** Original scheduled_date bounds, clinic-local day keys' ISO instants — used by the Reports module so a "missed visits this month" report can scope the same underlying list rather than duplicating this query. */
   scheduledFromIso?: string;
   scheduledToIso?: string;
 }
@@ -169,7 +144,6 @@ export interface MissedAppointmentRow extends AppointmentListRow {
   community_health_worker_name: string | null;
 }
 
-/** Backs the dedicated Missed Visits page. */
 export async function listMissedAppointments(
   filters: MissedAppointmentFilters = {},
 ): Promise<MissedAppointmentRow[]> {
@@ -271,11 +245,6 @@ export async function createAppointment(
   return data;
 }
 
-/**
- * Retains the original appointment and its original scheduled date
- * by marking it `rescheduled` rather than
- * moving its date, and creates a new row carrying `rescheduled_from`.
- */
 export async function rescheduleAppointment(
   appointmentId: string,
   newScheduledDateIso: string,
@@ -301,9 +270,6 @@ export async function rescheduleAppointment(
 
   if (updateError) throw new Error(`Failed to reschedule appointment: ${updateError.message}`);
 
-  // Best-effort — see sweepMissedAppointments' comment on why this is a
-  // separate, conditional update rather than folded into the one above.
-  // The new row created below gets its own fresh reminder_status='pending'.
   await supabase
     .from("appointments")
     .update({ reminder_status: "not_applicable" })
@@ -366,8 +332,6 @@ export async function cancelAppointment(
 
   if (error) throw new Error(`Failed to cancel appointment: ${error.message}`);
 
-  // Best-effort — see sweepMissedAppointments' comment on why this is a
-  // separate, conditional update.
   await supabase
     .from("appointments")
     .update({ reminder_status: "not_applicable" })
@@ -398,8 +362,6 @@ export async function completeAppointment(
 
   if (error) throw new Error(`Failed to complete appointment: ${error.message}`);
 
-  // Best-effort — see sweepMissedAppointments' comment on why this is a
-  // separate, conditional update.
   await supabase
     .from("appointments")
     .update({ reminder_status: "not_applicable" })
@@ -415,7 +377,6 @@ export async function completeAppointment(
   });
 }
 
-/** Manual override — a nurse marking a visit missed ahead of the automatic sweep (see sweepMissedAppointments). */
 export async function markAppointmentMissed(
   appointmentId: string,
   actingUserId: string,
@@ -428,8 +389,6 @@ export async function markAppointmentMissed(
 
   if (error) throw new Error(`Failed to mark appointment missed: ${error.message}`);
 
-  // Best-effort — see sweepMissedAppointments' comment on why this is a
-  // separate, conditional update.
   await supabase
     .from("appointments")
     .update({ reminder_status: "not_applicable" })
@@ -445,11 +404,6 @@ export async function markAppointmentMissed(
   });
 }
 
-/**
- * Appends rather than overwrites (migration 20260101000012's comment) —
- * a follow-up history is the point of the Missed Visits "Add note"
- * action.
- */
 export async function addAppointmentNote(
   appointmentId: string,
   note: string,

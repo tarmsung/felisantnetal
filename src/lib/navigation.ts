@@ -17,11 +17,8 @@ export interface NavItem {
   label: string;
   href: string;
   icon: LucideIcon;
-  /** Short line shown in the page header under the title. */
   subtitle: string;
-  /** Sidebar grouping: clinical, field or admin. */
   group: "clinical" | "field" | "admin";
-  /** Restrict both the nav link and the underlying page to administrators. */
   adminOnly?: boolean;
 }
 

@@ -1,13 +1,5 @@
 import { StyleSheet } from "@react-pdf/renderer";
 
-/**
- * @react-pdf/renderer has its own flexbox-based styling system — it
- * cannot read the app's Tailwind classes or CSS custom properties
- * (globals.css), so the brand colors are duplicated here as literal
- * hex values. Keep these in sync with globals.css's `:root` tokens by
- * hand; there's no shared source between a browser stylesheet and a
- * PDF renderer's style objects.
- */
 export const PDF_COLORS = {
   primary: "#0D6E67",
   foreground: "#0F1F2E",

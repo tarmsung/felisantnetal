@@ -19,10 +19,6 @@ import type { MissedAppointmentRow } from "@/lib/services/appointmentService";
 
 export function MissedVisitsTable({ rows }: { rows: MissedAppointmentRow[] }) {
   const router = useRouter();
-  // Derived from `rows` by id (see appointment-calendar.tsx's comment)
-  // rather than a stored copy — once resolved (completed/rescheduled/
-  // cancelled), a row drops out of this list on refresh and the sheet
-  // naturally has nothing left to show instead of displaying stale data.
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const selected = rows.find((r) => r.id === selectedId) ?? null;

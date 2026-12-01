@@ -19,14 +19,6 @@ const isoDate = z
     if (problem) ctx.addIssue({ code: "custom", message: problem });
   });
 
-/**
- * These bounds are data-entry sanity guards against typos (a misplaced
- * decimal point, an extra digit) — not clinical thresholds. The actual
- * judgement of what's clinically concerning lives entirely in the
- * administrator-configured clinical_rules table (see riskService.ts).
- * Bounds here are kept deliberately generous so a
- * genuine outlier reading is never blocked from being recorded.
- */
 const optionalDecimal = (min: number, max: number) =>
   z
     .string()
@@ -68,19 +60,9 @@ export const recordVisitSchema = z.object({
   clinical_notes: optionalText(4000),
 });
 
-/** Parsed/transformed shape — what clinicalVisitService receives. */
 export type RecordVisitInput = z.infer<typeof recordVisitSchema>;
-/** Raw form-string shape the client actually sends. */
 export type RecordVisitValues = z.input<typeof recordVisitSchema>;
 
-/**
- * Admin-only correction (entered clinical values are never silently
- * altered — a nurse's own typo fix goes through an
- * admin-reviewed correction, not a silent edit; enforced independently
- * at the RLS layer too, migration 0009's clinical_visits_update_admin).
- * A reason is mandatory so the audit trail always explains *why* a
- * historical clinical value changed, not just what it changed to.
- */
 export const updateVisitSchema = z.object({
   weight_kg: optionalDecimal(20, 200),
   blood_pressure_systolic: optionalDecimal(40, 260),

@@ -1,7 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-// The value is computed at import time (NEXT_PUBLIC_* is inlined at
-// build time), so each case re-imports the module under a stubbed env.
 async function loadWith(appUrl: string | undefined) {
   vi.resetModules();
   if (appUrl === undefined) vi.stubEnv("NEXT_PUBLIC_APP_URL", "");

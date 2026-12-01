@@ -11,11 +11,6 @@ const DOT_CLASSES: Record<AppointmentStatus, string> = {
   rescheduled: "bg-warning",
 };
 
-/**
- * Compact month-view chip. The colored dot is a glanceable secondary
- * signal only — the status is always in the accessible name (via
- * `title`) too, never color-only.
- */
 export function AppointmentChip({
   appointment,
   onClick,

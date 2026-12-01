@@ -4,7 +4,6 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "rec
 import { ChartContainer } from "@/components/reports/chart-container";
 import type { AttendanceTrendPoint } from "@/lib/services/reportService";
 
-/** Grouped bars per period — completed vs missed is the pair that matters most for spotting an attendance problem; scheduled/cancelled/rescheduled ride along for context. */
 export function AttendanceTrendChart({ data }: { data: AttendanceTrendPoint[] }) {
   return (
     <ChartContainer height={288}>

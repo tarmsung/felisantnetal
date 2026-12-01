@@ -11,7 +11,6 @@ const SEVERITY_LABELS: Record<RiskSeverity, string> = {
   critical: "Critical",
 };
 
-// Matches SeverityBadge's tone mapping (low->info, medium->warning, high/critical->destructive) so the chart and the badges never disagree.
 const SEVERITY_COLORS: Record<RiskSeverity, string> = {
   low: "var(--info)",
   medium: "var(--warning)",

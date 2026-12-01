@@ -1,17 +1,15 @@
--- Migration 0004: appointments, clinical_visits, risk_flags, reminders
-
 create table public.appointments (
   id uuid primary key default gen_random_uuid(),
   patient_id uuid not null references public.patients (id) on delete cascade,
   pregnancy_id uuid not null references public.pregnancies (id) on delete cascade,
-  visit_number integer, -- populated by the ANC scheduling engine (lib/services/ancService) against anc_schedule_templates; null for ad-hoc appointments
+  visit_number integer,
   scheduled_date timestamptz not null,
-  appointment_type text not null default 'anc_visit', -- free text, not FK: supports both scheduled ANC visits (anc_schedule_templates.visit_key) and manually created ad-hoc appointment types
+  appointment_type text not null default 'anc_visit',
   status public.appointment_status not null default 'scheduled',
   reminder_status public.reminder_delivery_status not null default 'pending',
   reminder_sent_at timestamptz,
   completed_at timestamptz,
-  rescheduled_from uuid references public.appointments (id), -- points at the original appointment; the original row is kept, never overwritten
+  rescheduled_from uuid references public.appointments (id),
   reschedule_reason text,
   cancellation_reason text,
   created_by uuid references public.users (id),
@@ -22,7 +20,7 @@ create table public.appointments (
 
 create table public.clinical_visits (
   id uuid primary key default gen_random_uuid(),
-  appointment_id uuid references public.appointments (id), -- nullable: a visit can be recorded without a prior appointment, but should be linked whenever possible
+  appointment_id uuid references public.appointments (id),
   patient_id uuid not null references public.patients (id) on delete cascade,
   pregnancy_id uuid not null references public.pregnancies (id) on delete cascade,
   visit_number integer not null,
@@ -34,12 +32,12 @@ create table public.clinical_visits (
   fetal_heart_rate smallint,
   hb_g_dl numeric(4, 1),
   clinical_notes text,
-  risk_flag boolean not null default false, -- true once the rules engine (riskService) has raised at least one risk_flags row for this visit
+  risk_flag boolean not null default false,
   risk_reason text,
   recorded_by uuid not null references public.users (id),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (pregnancy_id, visit_number) -- guards against duplicate visit-number entries
+  unique (pregnancy_id, visit_number)
 );
 
 comment on table public.clinical_visits is
@@ -50,10 +48,10 @@ create table public.risk_flags (
   patient_id uuid not null references public.patients (id) on delete cascade,
   pregnancy_id uuid references public.pregnancies (id) on delete cascade,
   visit_id uuid references public.clinical_visits (id) on delete cascade,
-  flag_type text not null, -- matches clinical_rules.rule_key at the time the flag was raised
+  flag_type text not null,
   severity public.risk_severity not null,
   reason text not null,
-  rule_version integer, -- clinical_rules.version snapshot, for traceability if the rule is later edited
+  rule_version integer,
   status public.risk_flag_status not null default 'active',
   created_at timestamptz not null default now(),
   resolved_at timestamptz,
@@ -69,7 +67,7 @@ create table public.reminders (
   appointment_id uuid not null references public.appointments (id) on delete cascade,
   patient_id uuid not null references public.patients (id) on delete cascade,
   channel public.reminder_channel not null default 'whatsapp',
-  recipient text not null, -- snapshot of the phone number/handle used, not a live FK — a later phone number change must not rewrite delivery history
+  recipient text not null,
   scheduled_for timestamptz not null,
   sent_at timestamptz,
   delivery_status public.reminder_delivery_status not null default 'pending',

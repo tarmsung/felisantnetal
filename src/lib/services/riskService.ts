@@ -13,20 +13,6 @@ import type {
 export { evaluateRule, evaluateVisitAgainstRules } from "@/lib/services/riskRules";
 export type { EvaluableVisit, TriggeredRule } from "@/lib/services/riskRules";
 
-/**
- * The configurable clinical rules engine.
- * Evaluates a new clinical_visits row against every active row in
- * clinical_rules and raises risk_flags rows, recording rule_version for
- * traceability. Deliberately does not — and must never — invent
- * threshold values itself; it only evaluates what an
- * administrator has configured and activated (migration 0010 seeds every
- * rule with is_active = false and null thresholds for exactly this
- * reason — see that migration's comment). The pure evaluation logic
- * itself lives in riskRules.ts (no "server-only", so it's directly unit
- * testable — see riskService.test.ts); this file owns everything that
- * touches the database.
- */
-
 export async function getActiveClinicalRules(): Promise<ClinicalRuleRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -38,7 +24,6 @@ export async function getActiveClinicalRules(): Promise<ClinicalRuleRow[]> {
   return data ?? [];
 }
 
-/** Backs the Settings page's Clinical Rules tab — all five configured slots, active or not. */
 export async function listAllClinicalRules(): Promise<ClinicalRuleRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.from("clinical_rules").select("*").order("field");
@@ -53,19 +38,11 @@ export interface UpdateClinicalRuleInput {
   isActive: boolean;
 }
 
-/** Whether `rule.operator` has every threshold it needs to ever evaluate to true — see riskRules.ts's documented threshold convention. */
 function hasRequiredThresholds(operator: ClinicalRuleRow["operator"], min?: number, max?: number): boolean {
   if (operator === "between" || operator === "outside") return min != null && max != null;
   return min != null;
 }
 
-/**
- * Activating a rule with thresholds its own operator can't use would
- * pass validation but then never fire (riskRules.evaluateRule fails
- * safe on a missing threshold) — a silent, hard-to-notice
- * misconfiguration. Caught here instead of left for a nurse to
- * eventually wonder why a rule "isn't working".
- */
 export async function updateClinicalRule(
   id: string,
   input: UpdateClinicalRuleInput,
@@ -110,14 +87,6 @@ export async function updateClinicalRule(
   }
 }
 
-/**
- * Runs a just-recorded visit through every active rule and raises a
- * risk_flags row for each one triggered. Also updates the visit's own
- * risk_flag/risk_reason summary columns so list views don't need to
- * join risk_flags just to show a badge. Called once, at record time —
- * see clinicalVisitService.recordVisit and its comment on why an admin
- * correction afterwards does not re-run this.
- */
 export async function evaluateAndFlagVisit(
   visit: ClinicalVisitRow,
   actingUserId: string | null,
@@ -215,14 +184,6 @@ export interface HighRiskPatientRow {
   latestFlaggedAt: string;
 }
 
-/**
- * Backs the High Risk page. Never claims a diagnosis — "high risk"
- * here means exactly one thing: this patient has at least one
- * risk_flags row with status = 'active', which patients.risk_status
- * already mirrors via the sync_patient_risk_status trigger (migration
- * 0007). This groups the underlying flags so a nurse can see *why*,
- * not just that a badge is red.
- */
 export async function listHighRiskPatients(
   filters: HighRiskFilters = {},
 ): Promise<HighRiskPatientRow[]> {
@@ -237,8 +198,6 @@ export async function listHighRiskPatients(
   const flags = data ?? [];
   if (flags.length === 0) return [];
 
-  // `flags` is already ordered newest-first, so the first entry pushed
-  // into each patient's bucket below is that patient's most recent flag.
   const byPatient = new Map<string, RiskFlagRow[]>();
   for (const flag of flags) {
     const list = byPatient.get(flag.patient_id) ?? [];
@@ -295,12 +254,6 @@ export async function listHighRiskPatients(
 
 export type RiskFlagReviewStatus = Extract<RiskFlagStatus, "reviewed" | "resolved">;
 
-/**
- * Moves a flag through the review workflow. Only ever sends the four
- * columns migration 0007's protect_risk_flag_history trigger allows to
- * change after creation — the flag's own what/why/severity/when is
- * permanent history (see that migration's comment on risk_flags).
- */
 export async function reviewRiskFlag(
   flagId: string,
   status: RiskFlagReviewStatus,

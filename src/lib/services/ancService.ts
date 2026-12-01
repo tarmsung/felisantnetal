@@ -4,17 +4,6 @@ import { addDaysToIsoDate } from "@/lib/dates";
 import { logAuditEvent, diffForAudit } from "@/lib/services/auditService";
 import type { AncScheduleTemplateRow, PregnancyRow } from "@/types/database";
 
-/**
- * The ANC scheduling engine. Reads
- * anc_schedule_templates (migration 20260101000006) instead of
- * hardcoding visit timing. No gestational-week values are seeded (the
- * clinic's guideline decides them, not the code). Until an administrator
- * configures them (Settings > ANC Schedule), this engine can still
- * tell a nurse *which* visit number is next, it just can't suggest a
- * date for it — the UI must make that gap visible, never silently
- * invent one.
- */
-
 export async function getActiveScheduleTemplates(): Promise<AncScheduleTemplateRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
@@ -27,7 +16,6 @@ export async function getActiveScheduleTemplates(): Promise<AncScheduleTemplateR
   return data ?? [];
 }
 
-/** Backs the Settings page's ANC Schedule tab — every configured slot, active or not, so an administrator can see and fix a mistakenly-deactivated one. */
 export async function listAllAncScheduleTemplates(): Promise<AncScheduleTemplateRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.from("anc_schedule_templates").select("*").order("visit_number");
@@ -79,29 +67,12 @@ export async function updateAncScheduleTemplate(
 }
 
 export interface NextVisitSuggestion {
-  /** Null once every configured visit has an appointment already. */
   visitNumber: number | null;
   template: AncScheduleTemplateRow | null;
-  /**
-   * A suggested calendar day, "YYYY-MM-DD" — only present when the
-   * template's recommended_gestational_week is configured AND the
-   * pregnancy's LMP is known. This is a *day* suggestion, not a time —
-   * the nurse still picks the actual appointment time. Computing "LMP +
-   * N weeks" is standard obstetric arithmetic, not a clinical judgement
-   * call; deciding which week each visit *should* fall in is the part
-   * that stays administrator-configured and is never guessed here.
-   */
   suggestedDate: string | null;
   reasonNoSuggestion: string | null;
 }
 
-/**
- * Figures out which ANC visit number a patient is due for next, and — if
- * the guideline has been configured — when. `existingVisitNumbers` is
- * every visit_number already scheduled (any status) for this pregnancy,
- * so a cancelled/missed slot doesn't get silently re-suggested as "next"
- * while a completed run still counts against the total.
- */
 export async function suggestNextVisit(
   pregnancy: Pick<PregnancyRow, "lmp">,
   existingVisitNumbers: number[],
@@ -167,14 +138,6 @@ export interface NextVisitNumberSuggestion {
   template: AncScheduleTemplateRow | null;
 }
 
-/**
- * The clinical-visit-recording counterpart to suggestNextVisit
- * above: figures out which visit NUMBER is next, with no date math at
- * all. Recording a visit happens the day it happens — there's no
- * "suggested date" to compute, so this skips the LMP/gestational-week
- * lookup entirely rather than calling suggestNextVisit and discarding
- * half its result.
- */
 export async function suggestNextVisitNumber(
   existingVisitNumbers: number[],
 ): Promise<NextVisitNumberSuggestion> {

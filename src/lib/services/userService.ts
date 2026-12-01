@@ -12,17 +12,6 @@ export interface CreateStaffUserInput {
   temporaryPassword: string;
 }
 
-/**
- * Creates both the auth.users credential row (via the Admin API, which
- * requires the service role) and the matching public.users profile row.
- *
- * SECURITY: this function does not check who is calling it — that is the
- * caller's job. Every code path that reaches this (the admin "create
- * user" server action and scripts/seed.ts) MUST verify the
- * acting context is authorized (requireAdmin(), or "this is a one-time
- * local bootstrap script") before calling it. Never expose this directly
- * to a client-callable endpoint without that check.
- */
 export async function createStaffUser(input: CreateStaffUserInput): Promise<UserRow> {
   const supabase = createSupabaseServiceClient();
 
@@ -50,8 +39,6 @@ export async function createStaffUser(input: CreateStaffUserInput): Promise<User
     .single();
 
   if (profileError || !profile) {
-    // Roll back the orphaned auth user so retrying isn't blocked by a
-    // dangling email address with no profile.
     await supabase.auth.admin.deleteUser(created.user.id);
     throw new Error(`Failed to create user profile: ${profileError?.message ?? "unknown error"}`);
   }
@@ -66,7 +53,6 @@ export async function listUsers(): Promise<UserRow[]> {
   return data ?? [];
 }
 
-/** Active administrators, optionally excluding one user — used by the "don't lock the clinic out" guards below. */
 async function countActiveAdmins(excludingUserId?: string): Promise<number> {
   const supabase = await createSupabaseServerClient();
   let builder = supabase
@@ -81,12 +67,6 @@ async function countActiveAdmins(excludingUserId?: string): Promise<number> {
   return count ?? 0;
 }
 
-/**
- * Changes a staff member's role. Refuses two things no clinic wants to
- * discover by accident: an administrator demoting themselves (they'd
- * lose access to undo it), and demoting the clinic's last active
- * administrator (nobody left who can manage staff at all).
- */
 export async function updateUserRole(
   userId: string,
   role: UserRole,
@@ -118,7 +98,6 @@ export async function updateUserRole(
   }
 }
 
-/** Same two safety rails as updateUserRole, applied to deactivation instead of demotion. */
 export async function updateUserStatus(
   userId: string,
   status: UserStatus,
@@ -150,13 +129,6 @@ export async function updateUserStatus(
   }
 }
 
-/**
- * Admin-driven password reset — there's no self-service "forgot
- * password" email flow yet (that needs an email provider this project
- * doesn't have; WhatsApp isn't a substitute for it). An
- * administrator sets a new temporary password directly and communicates
- * it to the staff member out of band, same as account creation.
- */
 export async function resetUserPassword(
   userId: string,
   newPassword: string,

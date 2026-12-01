@@ -29,7 +29,6 @@ export interface RecordVisitActionResult extends ActionResult {
   riskEvaluationError?: string;
 }
 
-/** Every mutation below revalidates the surfaces that show visit/appointment/risk data. */
 function revalidateClinicalSurfaces(patientId?: string) {
   revalidatePath("/visits");
   revalidatePath("/high-risk");
@@ -113,7 +112,6 @@ export async function updateVisitAdminAction(
   return { status: "success" };
 }
 
-/** Prefills the "Record visit" form's visit number, per the ANC scheduling engine's config (ancService). */
 export async function getNextVisitNumberAction(
   pregnancyId: string,
 ): Promise<NextVisitNumberSuggestion> {
@@ -129,7 +127,6 @@ export interface PatientPickerResult {
   pregnancyId: string | null;
 }
 
-/** Backs the patient search inside "Record visit" when opened without a patient already in context. */
 export async function searchPatientsForVisitAction(query: string): Promise<PatientPickerResult[]> {
   await requireUser();
   if (!query.trim()) return [];
@@ -145,7 +142,6 @@ export async function searchPatientsForVisitAction(query: string): Promise<Patie
   );
 }
 
-/** Backs the visit detail sheet's "why was this flagged" section. */
 export async function getRiskFlagsForVisitAction(visitId: string): Promise<RiskFlagRow[]> {
   await requireUser();
   return listRiskFlagsForVisit(visitId);

@@ -14,7 +14,6 @@ export function MonthView({
   onSelect,
 }: {
   weeks: string[][];
-  /** "YYYY-MM" of the month actually being viewed, to dim leading/trailing days from adjacent months. */
   monthKey: string;
   appointments: AppointmentListRow[];
   onSelect: (appointment: AppointmentListRow) => void;

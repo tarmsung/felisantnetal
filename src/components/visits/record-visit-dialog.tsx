@@ -38,16 +38,13 @@ export interface InitialVisitAppointment {
 }
 
 interface RecordVisitDialogProps {
-  /** Pass when opened from a patient's own profile or an appointment — skips the search step. */
   initialPatient?: SelectedVisitPatient;
-  /** Pass when opened from a scheduled/missed appointment — links the visit and prefills the visit number. */
   initialAppointment?: InitialVisitAppointment;
   triggerLabel?: string;
   triggerVariant?: "default" | "outline";
   onCreated?: () => void;
 }
 
-/** Self-triggering dialog for /visits and a patient's own profile. For the appointment-detail-sheet flow, see RecordVisitForm used directly inside a controlled Dialog there. */
 export function RecordVisitDialog({
   initialPatient,
   initialAppointment,
@@ -56,7 +53,6 @@ export function RecordVisitDialog({
   onCreated,
 }: RecordVisitDialogProps) {
   const [open, setOpen] = useState(false);
-  // See add-appointment-dialog.tsx's comment on this pattern.
   const [sessionId, setSessionId] = useState(0);
 
   return (

@@ -55,8 +55,6 @@ export function ResetPasswordDialog({
   function handleOpenChange(next: boolean) {
     onOpenChange(next);
     if (!next) {
-      // Reset local state for the next time this dialog opens, since it
-      // isn't remounted (no key) the way the create-user flow is.
       setDone(false);
       setPassword(generateTemporaryPassword());
       setError(undefined);

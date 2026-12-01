@@ -5,7 +5,6 @@ interface MetricCardProps {
   label: string;
   value: string | number;
   icon?: LucideIcon;
-  /** e.g. "+3 this week" — plain text, never the only signal (no color-only deltas). */
   note?: string;
   tone?: "default" | "success" | "warning" | "destructive";
   className?: string;
@@ -18,7 +17,6 @@ const TONE_ICON_CLASSES: Record<Required<MetricCardProps>["tone"], string> = {
   destructive: "bg-destructive/10 text-destructive",
 };
 
-/** The KPI tile used throughout the dashboard. */
 export function MetricCard({
   label,
   value,
