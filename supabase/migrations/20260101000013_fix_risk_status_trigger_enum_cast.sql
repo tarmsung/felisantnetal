@@ -1,8 +1,8 @@
 -- Migration 0013: fix sync_patient_risk_status's missing enum cast
 --
--- Bug found via live testing in Phase 4, the first time a risk_flags row
--- was ever inserted against a real database (Phases 1-3 never raised
--- one, so this was invisible until now). The trigger's SET clause built
+-- Bug found via live testing, the first time a risk_flags row was ever
+-- inserted against a real database (nothing had raised a risk flag
+-- before then, so it went unnoticed). The trigger's SET clause built
 -- 'high_risk'/'normal' via a bare CASE expression:
 --
 --   set risk_status = case when has_active then 'high_risk' else 'normal' end

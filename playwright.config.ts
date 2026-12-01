@@ -1,21 +1,15 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * E2E config. The primary workflows in spec section 30 ("Workflow 1"
- * through "Workflow 10") each need a real auth session and, for the
- * ones that create data, a live Supabase project to clean up after
- * themselves in — they were added phase by phase as those features
- * landed, with Phase 10 the point where enough of the app existed to
- * make covering them worthwhile (see e2e/helpers.ts and the specs
- * alongside this file). Phase 5 (WhatsApp reminders) has no spec here:
- * it's deferred and not yet implemented. This config + the smoke test
- * in e2e/login.spec.ts exist from Phase 1, so the harness itself was
- * proven working before there was much to test.
+ * E2E config. The primary clinic workflows each need a real auth
+ * session and, for the ones that create data, a live Supabase project
+ * to clean up after themselves in (see e2e/helpers.ts and the specs
+ * alongside this file). WhatsApp reminders have no spec here.
  */
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
-  // Capped rather than left at the CPU-core default (Phase 10 finding):
+  // Capped rather than left at the CPU-core default:
   // every spec here hits a real Supabase project and a single `next
   // start` process, not a mock — enough concurrent workers made that one
   // process's response times marginal against a tight assertion timeout

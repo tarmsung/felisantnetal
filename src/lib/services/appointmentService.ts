@@ -58,11 +58,11 @@ async function attachPatientInfo(rows: AppointmentRow[]): Promise<AppointmentLis
 }
 
 /**
- * Interim stand-in for Phase 5's real background job (spec section 27
- * lists "missed appointment detection" as a scheduled job). Called
- * opportunistically at the top of the calendar/missed-visits/summary
- * read paths below so `status` stays accurate without needing cron
- * infrastructure this phase doesn't build yet. Attributed to no user
+ * Missed-appointment detection: marks past-due scheduled appointments
+ * as missed. Called opportunistically at the top of the
+ * calendar/missed-visits/summary read paths below so `status` stays
+ * accurate without a scheduled job (the cron route only handles
+ * reminders). Attributed to no user
  * (`user_id: null`) in the audit log — RLS's audit_logs_insert policy
  * explicitly allows that for system-initiated entries — since no staff
  * member actually took this action.
@@ -84,8 +84,8 @@ export async function sweepMissedAppointments(): Promise<number> {
   }
 
   // Best-effort, separate from the update above: an appointment that
-  // already passed with no reminder ever sent no longer needs one
-  // (Phase 5). Deliberately scoped to reminder_status = 'pending' only —
+  // already passed with no reminder ever sent no longer needs one.
+  // Deliberately scoped to reminder_status = 'pending' only —
   // a reminder that already went out ('sent'/'delivered') or failed
   // stays as-is, since that's real delivery history worth keeping, not
   // something this sweep should silently overwrite.
@@ -159,7 +159,7 @@ export interface MissedAppointmentFilters {
   minDaysOverdue?: number;
   riskStatus?: RiskStatus;
   createdBy?: string;
-  /** Original scheduled_date bounds, clinic-local day keys' ISO instants — added for the Reports module (Phase 6) so a "missed visits this month" report can scope the same underlying list rather than duplicating this query. */
+  /** Original scheduled_date bounds, clinic-local day keys' ISO instants — used by the Reports module so a "missed visits this month" report can scope the same underlying list rather than duplicating this query. */
   scheduledFromIso?: string;
   scheduledToIso?: string;
 }
@@ -169,7 +169,7 @@ export interface MissedAppointmentRow extends AppointmentListRow {
   community_health_worker_name: string | null;
 }
 
-/** Backs the dedicated Missed Visits page (spec section 13). */
+/** Backs the dedicated Missed Visits page. */
 export async function listMissedAppointments(
   filters: MissedAppointmentFilters = {},
 ): Promise<MissedAppointmentRow[]> {
@@ -272,8 +272,8 @@ export async function createAppointment(
 }
 
 /**
- * Retains the original appointment (spec section 7: "retain the
- * original scheduled date") by marking it `rescheduled` rather than
+ * Retains the original appointment and its original scheduled date
+ * by marking it `rescheduled` rather than
  * moving its date, and creates a new row carrying `rescheduled_from`.
  */
 export async function rescheduleAppointment(
@@ -448,7 +448,7 @@ export async function markAppointmentMissed(
 /**
  * Appends rather than overwrites (migration 20260101000012's comment) —
  * a follow-up history is the point of the Missed Visits "Add note"
- * action (spec section 13).
+ * action.
  */
 export async function addAppointmentNote(
   appointmentId: string,

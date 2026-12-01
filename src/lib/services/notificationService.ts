@@ -8,13 +8,12 @@ import { formatClinicDateTime } from "@/lib/dates";
 import type { Database, NotificationSettingsRow, NotificationTemplateRow } from "@/types/database";
 
 /**
- * Phase 1-4/6-9 built the *configuration* side of this (spec section
- * 35) — message template text and timing/retry settings — ahead of the
- * actual WhatsApp-sending facade, since an administrator being able to
- * see and adjust those doesn't depend on anything actually being sent.
- * Phase 5 adds that facade (lib/services/notifications/ — a swappable
- * provider interface) and
- * the two functions below that use it.
+ * Covers both the *configuration* side of notifications (message
+ * template text and timing/retry settings, which an administrator can
+ * see and adjust independently of anything actually being sent) and
+ * the sending side, via the WhatsApp facade in
+ * lib/services/notifications/ (a swappable provider interface) used by
+ * the two functions below.
  */
 
 export async function listNotificationTemplates(): Promise<NotificationTemplateRow[]> {
@@ -278,10 +277,7 @@ export interface ReminderSweepResult {
 }
 
 /**
- * The real scheduled job spec section 27 asks for — see the "interim
- * stand-in... since cron infrastructure this phase doesn't build yet"
- * comment on appointmentService.sweepMissedAppointments, written back
- * in Phase 3 specifically anticipating this. Meant to be called from
+ * The scheduled reminder job. Meant to be called from
  * src/app/api/cron/reminders/route.ts on an external schedule (system
  * cron, a hosting platform's scheduled trigger, etc. — this app has no
  * built-in scheduler of its own).

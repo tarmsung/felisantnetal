@@ -39,7 +39,7 @@ export function NotificationSettingsSection({
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted-foreground">
-        Message wording, delivery timing, and the WhatsApp connection itself (Phase 5). See{" "}
+        Message wording, delivery timing, and the WhatsApp connection itself. See{" "}
         <code>whatsapp-service/README.md</code> for the ban-risk disclosure and pairing steps before
         switching the provider below to WhatsApp.
       </p>
@@ -170,7 +170,7 @@ function TemplateCard({ template }: { template: NotificationTemplateRow }) {
           <p className="text-xs text-muted-foreground">
             Placeholders like <code>{"{{patient_name}}"}</code> and{" "}
             <code>{"{{appointment_date}}"}</code> are filled in when a reminder is sent — never
-            include diagnosis, measurements, or risk detail here (spec section 9).
+            include diagnosis, measurements, or risk detail here.
           </p>
         </div>
         <div>

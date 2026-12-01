@@ -31,7 +31,7 @@ export default async function SettingsPage() {
     <div className="flex flex-col gap-5">
       <p className="max-w-2xl text-sm text-muted-foreground">
         Clinic details, the ANC visit schedule, clinical review thresholds, and notification
-        settings — administrator-only (spec section 35). Nothing here is ever pre-filled with an
+        settings — administrator-only. Nothing here is ever pre-filled with an
         invented clinical value; every threshold and timing starts blank until you set it.
       </p>
 

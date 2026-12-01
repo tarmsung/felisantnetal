@@ -115,9 +115,9 @@ export async function searchPatients({
 }
 
 /**
- * Spec section 5: check National ID, phone (either field), or exact
- * Name + DOB before creating a patient, and let the caller decide
- * whether to proceed rather than silently creating a duplicate.
+ * Checks National ID, phone (either field), or exact Name + DOB
+ * before creating a patient, and lets the caller decide whether to
+ * proceed rather than silently creating a duplicate.
  */
 export async function checkDuplicatePatients(
   input: DuplicateCheckInput,
@@ -281,11 +281,11 @@ export interface UpdatePatientInput {
 }
 
 /**
- * Edits demographic/pregnancy data (spec section 2: "Edit patient
- * information", both roles). This is distinct from clinical_visits,
- * which nurses cannot update at all (see migration 0009) — patient
- * demographics are expected to be corrected/updated over the course of
- * care, clinical measurements are not.
+ * Edits demographic/pregnancy data (available to both roles). This is
+ * distinct from clinical_visits, which nurses cannot update at all
+ * (see migration 0009) — patient demographics are expected to be
+ * corrected/updated over the course of care, clinical measurements
+ * are not.
  */
 export async function updatePatient(
   patientId: string,
@@ -346,11 +346,9 @@ export interface PatientSummary {
 }
 
 /**
- * Backs the profile header's summary cards (spec section 6). Appointments/
- * clinical_visits/risk_flags all exist as tables since Phase 1 even
- * though their own modules (Phases 3-4) aren't built yet, so these are
- * real queries — legitimately all-zero on a fresh install, never
- * hardcoded to look populated (spec section 44).
+ * Backs the profile header's summary cards. These are real queries
+ * against appointments/clinical_visits/risk_flags — legitimately
+ * all-zero on a fresh install, never hardcoded to look populated.
  */
 export async function getPatientSummary(patientId: string): Promise<PatientSummary> {
   await sweepMissedAppointments();

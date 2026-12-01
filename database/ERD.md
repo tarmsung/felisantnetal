@@ -148,5 +148,5 @@ erDiagram
 ## Tables NOT in this schema (out of scope)
 
 Billing, payments, pharmacy, inpatient/ward management, DHIS2
-integration, and laboratory system integration are explicitly out of
-scope (brief section 42) and have no tables here.
+integration, and laboratory system integration are deliberately out of
+scope and have no tables here.

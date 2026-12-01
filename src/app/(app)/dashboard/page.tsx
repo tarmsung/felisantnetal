@@ -30,10 +30,9 @@ export const metadata: Metadata = { title: "Dashboard" };
 
 /**
  * Every count and chart below is a live query — there is no seeded/demo
- * dashboard data (spec section 12 explicitly forbids that once the
- * database exists). On a fresh database this legitimately renders
- * zeros and empty charts. The four trend charts reuse reportService
- * (Phase 6) with fixed, dashboard-appropriate ranges rather than a
+ * dashboard data, by design. On a fresh database this legitimately
+ * renders zeros and empty charts. The four trend charts reuse
+ * reportService with fixed, dashboard-appropriate ranges rather than a
  * user-adjustable one — that's what the Reports page is for.
  */
 export default async function DashboardPage() {

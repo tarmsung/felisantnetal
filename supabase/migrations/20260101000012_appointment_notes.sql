@@ -1,9 +1,8 @@
--- Migration 0012 (Phase 3): appointment follow-up notes
+-- Migration 0012: appointment follow-up notes
 --
--- Spec section 13 (Missed Appointments) lists "Add note" as a nurse
--- action on a missed visit. There's no notes column on appointments yet
--- because Phase 1 only modeled what earlier phases needed — this adds
--- it now that Phase 3 actually uses it. Append-only by convention (see
+-- The Missed Appointments screen lets a nurse add a note to a missed
+-- visit, and appointments had no notes column, so this adds one.
+-- Append-only by convention (see
 -- appointmentService.addAppointmentNote): each note is appended with a
 -- timestamp/author prefix rather than overwriting the column, so a
 -- follow-up history isn't lost the way a plain overwrite would lose it.

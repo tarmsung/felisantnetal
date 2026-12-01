@@ -1,5 +1,5 @@
 /**
- * Pure calendar math for the appointments calendar (spec section 8).
+ * Pure calendar math for the appointments calendar.
  * Every boundary is computed in clinic-local time (see lib/dates.ts) —
  * "today" and day/week/month boundaries must reflect Harare's calendar,
  * not the server process's or a distant viewer's.

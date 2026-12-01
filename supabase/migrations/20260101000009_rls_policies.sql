@@ -1,7 +1,6 @@
 -- Migration 0009: Row Level Security
 --
--- Spec section "MODULE A" and section 21 require authorization to be
--- enforced on the backend/database, not only in frontend route guards.
+-- Authorization is enforced on the backend/database, not only in frontend route guards.
 -- This migration is that enforcement. The app's server-side Supabase
 -- client (lib/supabase/server.ts) always runs as the signed-in user's
 -- session, so every one of these policies is what actually decides what
@@ -10,10 +9,9 @@
 -- service.ts), which is used ONLY by trusted server-only jobs (the
 -- reminder scheduler) and never reachable from the browser.
 --
--- Interpretation note: the spec's nurse permissions say "assigned/
--- relevant patients". Felis Clinic is a single small clinic with a
--- shared caseload and the spec never introduces an assigned-nurse field,
--- so this is implemented as "all active staff can see all patients".
+-- Patient visibility: Felis Clinic is a single small clinic with a
+-- shared caseload and there is no assigned-nurse field, so this is
+-- implemented as "all active staff can see all patients".
 -- If per-nurse patient assignment is wanted later, add an
 -- assigned_nurse_id column and tighten the patients policy below.
 
@@ -140,8 +138,8 @@ create policy appointments_update on public.appointments
 
 ------------------------------------------------------------------------
 -- clinical_visits: staff may record (insert) and read. Only an
--- administrator may correct an existing entry (spec section 10: "Do not
--- silently alter entered clinical values" — a nurse's own typo fix
+-- administrator may correct an existing entry (entered clinical values
+-- are never silently altered — a nurse's own typo fix
 -- should go through an admin-reviewed correction, not a silent edit).
 -- There is deliberately no nurse UPDATE policy at all.
 ------------------------------------------------------------------------
@@ -181,10 +179,9 @@ create policy reminders_update_admin on public.reminders
 ------------------------------------------------------------------------
 -- audit_logs: append-only. Any active staff member may insert an entry
 -- attributed to themselves (server actions do this after every
--- mutation); only administrators may read the log (spec section 6:
--- "Audit History: Authorized users can view changes"). Narrowing this
+-- mutation); only administrators may read the log. Narrowing this
 -- further to "staff can see audit entries for patients they can access"
--- is a reasonable future enhancement, not implemented in Phase 1.
+-- is a reasonable future enhancement, not implemented here.
 ------------------------------------------------------------------------
 create policy audit_logs_insert on public.audit_logs
   for insert with check (public.is_active_staff() and (user_id = auth.uid() or user_id is null));
@@ -194,7 +191,7 @@ create policy audit_logs_select_admin on public.audit_logs
 ------------------------------------------------------------------------
 -- Configurable clinical/operational settings: any active staff may
 -- read (the UI needs these to render schedules/rules/templates),
--- only administrators may write (spec section 35).
+-- only administrators may write.
 ------------------------------------------------------------------------
 create policy anc_templates_select on public.anc_schedule_templates
   for select using (public.is_active_staff());

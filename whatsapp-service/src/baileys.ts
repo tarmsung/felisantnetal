@@ -1,5 +1,5 @@
 /**
- * WhatsApp connection management via @whiskeysockets/baileys (Phase 5).
+ * WhatsApp connection management via @whiskeysockets/baileys.
  *
  * ⚠️ Baileys is an unofficial, reverse-engineered WhatsApp Web client,
  * not the sanctioned WhatsApp Business API. Automated/bulk messaging —

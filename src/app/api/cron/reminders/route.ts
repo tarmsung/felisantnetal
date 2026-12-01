@@ -4,7 +4,7 @@ import { runReminderSweep } from "@/lib/services/notificationService";
 export const runtime = "nodejs";
 
 /**
- * Phase 5's real scheduled job (see notificationService.runReminderSweep's
+ * The WhatsApp reminder job (see notificationService.runReminderSweep's
  * comment). This app has no built-in scheduler — trigger this on an
  * external schedule (system cron, a hosting platform's scheduled
  * trigger, GitHub Actions' `schedule` event, etc.) with e.g.:

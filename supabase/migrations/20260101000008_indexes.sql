@@ -1,6 +1,6 @@
 -- Migration 0008: indexes
--- Matches spec section 32, plus trigram indexes so global search (section
--- 17) can do fast partial/ILIKE matches without pulling every patient row
+-- Lookup indexes for the main query paths, plus trigram indexes so global
+-- search can do fast partial/ILIKE matches without pulling every patient row
 -- into the frontend.
 
 -- Patients: exact-match and partial search

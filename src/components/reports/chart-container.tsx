@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /**
- * Replaces recharts' own `<ResponsiveContainer>` — found (Phase 6) to
+ * Replaces recharts' own `<ResponsiveContainer>` — found to
  * sometimes measure its container mid-layout (e.g. before a flex/grid
  * sibling has settled its final width during initial hydration) and
  * never re-measure afterward, since a `ResizeObserver` only fires again

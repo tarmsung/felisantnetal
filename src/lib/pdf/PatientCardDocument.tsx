@@ -36,8 +36,8 @@ function gestationalWeeksAt(lmp: string | null, atIso: string): number | null {
 }
 
 /**
- * The patient's printable ANC card (spec section 16: "no unnecessary
- * sensitive detail"). Deliberately excludes `clinical_notes` (free-text
+ * The patient's printable ANC card, with no unnecessary sensitive
+ * detail. Deliberately excludes `clinical_notes` (free-text
  * staff narrative) and risk_flags entirely (severity/reason are a
  * clinical judgement call for staff review, not something to hand a
  * patient on a card) — it prints exactly the objective measurements a

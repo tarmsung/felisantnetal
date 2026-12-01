@@ -7,7 +7,7 @@
  * services — see lib/services/riskRules.ts).
  *
  * `defaultCountryCode` comes from clinic_settings.default_phone_country_code
- * (administrator-configurable, Phase 5 migration 0015) rather than being
+ * (administrator-configurable, migration 0015) rather than being
  * hardcoded — this app never invents a business assumption like "which
  * country's local numbers we're formatting" without making it
  * configurable.

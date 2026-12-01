@@ -59,7 +59,7 @@ function AddUserForm({ onClose }: { onClose: () => void }) {
   // unlike AddAppointmentDialog's onCreated prop (wired by a client
   // parent to its own router.refresh()), there's no client closure a
   // Server Component page could pass in here — this dialog refreshes
-  // itself instead. Found live (Phase 10 E2E pass): without this, the
+  // itself instead. Found live (E2E): without this, the
   // new row genuinely didn't appear until a manual reload, since
   // `listUsers()` only runs once, at the Server Component's initial
   // render.

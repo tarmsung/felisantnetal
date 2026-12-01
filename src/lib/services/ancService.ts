@@ -5,11 +5,11 @@ import { logAuditEvent, diffForAudit } from "@/lib/services/auditService";
 import type { AncScheduleTemplateRow, PregnancyRow } from "@/types/database";
 
 /**
- * The ANC scheduling engine (spec section 7). Reads
+ * The ANC scheduling engine. Reads
  * anc_schedule_templates (migration 20260101000006) instead of
  * hardcoding visit timing. No gestational-week values are seeded (the
  * clinic's guideline decides them, not the code). Until an administrator
- * configures them (Phase 8's Settings module), this engine can still
+ * configures them (Settings > ANC Schedule), this engine can still
  * tell a nurse *which* visit number is next, it just can't suggest a
  * date for it — the UI must make that gap visible, never silently
  * invent one.
@@ -27,7 +27,7 @@ export async function getActiveScheduleTemplates(): Promise<AncScheduleTemplateR
   return data ?? [];
 }
 
-/** Backs the Settings page's ANC Schedule tab (Phase 8) — every configured slot, active or not, so an administrator can see and fix a mistakenly-deactivated one. */
+/** Backs the Settings page's ANC Schedule tab — every configured slot, active or not, so an administrator can see and fix a mistakenly-deactivated one. */
 export async function listAllAncScheduleTemplates(): Promise<AncScheduleTemplateRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.from("anc_schedule_templates").select("*").order("visit_number");
@@ -168,7 +168,7 @@ export interface NextVisitNumberSuggestion {
 }
 
 /**
- * Phase 4's clinical-visit-recording counterpart to suggestNextVisit
+ * The clinical-visit-recording counterpart to suggestNextVisit
  * above: figures out which visit NUMBER is next, with no date math at
  * all. Recording a visit happens the day it happens — there's no
  * "suggested date" to compute, so this skips the LMP/gestational-week

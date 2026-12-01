@@ -7,10 +7,9 @@ import { Input } from "@/components/ui/input";
 
 /**
  * Debounced (300ms) so we're not firing a server round-trip per
- * keystroke (spec section 31: "debounced search"). Search itself runs
- * server-side against indexed columns (see patientService.searchPatients)
- * rather than filtering a client-loaded list (spec section 17: "do not
- * load every patient record into the frontend").
+ * keystroke. Search itself runs server-side against indexed columns
+ * (see patientService.searchPatients) rather than loading every
+ * patient record into the frontend and filtering there.
  */
 export function PatientSearchBar() {
   const router = useRouter();

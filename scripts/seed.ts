@@ -1,8 +1,8 @@
 /**
  * One-time local bootstrap: creates the first administrator account so
  * there is a way to log in at all. Everything after that (more nurses,
- * more admins) is done through the in-app Users module (spec section 35),
- * once Phase 8 builds it — this script is not how the clinic manages
+ * more admins) is done through the in-app Users module — this script is
+ * not how the clinic manages
  * staff day to day.
  *
  * Usage:

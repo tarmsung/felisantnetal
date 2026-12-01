@@ -15,8 +15,8 @@ import type { AuditLogEntry } from "@/lib/services/auditService";
 
 export function AuditLogsTable({ entries }: { entries: AuditLogEntry[] }) {
   // Derived by id from `entries` — same pattern as every other
-  // click-a-row-to-open-a-sheet list in this app (see Phase 3's
-  // appointment-calendar.tsx comment for why).
+  // click-a-row-to-open-a-sheet list in this app (see
+  // appointment-calendar.tsx's comment for why).
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const selected = entries.find((e) => e.id === selectedId) ?? null;

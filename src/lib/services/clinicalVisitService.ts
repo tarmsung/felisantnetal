@@ -81,7 +81,7 @@ export interface ListRecentVisitsResult {
   pageSize: number;
 }
 
-/** Backs the clinic-wide "ANC Visits" page (nav item, spec section 43 Phase 4) — every visit recorded, most recent first. */
+/** Backs the clinic-wide "ANC Visits" page (nav item) — every visit recorded, most recent first. */
 export async function listRecentVisits(page = 1): Promise<ListRecentVisitsResult> {
   const supabase = await createSupabaseServerClient();
   const safePage = Math.max(1, page);
@@ -137,7 +137,7 @@ export interface RecordVisitResult {
  * rules (riskService), and — if this visit was recorded against a
  * scheduled/missed appointment — completes that appointment as part of
  * the same action rather than leaving the nurse to do it separately
- * (spec section 7: a visit is the real-world event an appointment
+ * (a visit is the real-world event an appointment
  * exists to track). clinical_visits has no nurse UPDATE policy at all
  * (migration 0009), so this is deliberately create-only; a mistaken
  * entry is corrected by an administrator via updateVisitAdmin below,
@@ -195,14 +195,14 @@ export async function recordVisit(
     },
   });
 
-  // The visit itself is already safely recorded at this point (spec
-  // section 24: robust error handling) — a bug or transient failure in
-  // risk evaluation must never make a nurse think the visit wasn't
-  // saved, or worse, prompt a re-entry attempt that collides with the
-  // (pregnancy_id, visit_number) unique constraint. It's surfaced back
-  // to the caller rather than silently swallowed like a failed audit
-  // write (auditService.logAuditEvent), though, since an undetected
-  // risk here is a bigger problem than an undetected error there.
+  // The visit itself is already safely recorded at this point — a bug
+  // or transient failure in risk evaluation must never make a nurse
+  // think the visit wasn't saved, or worse, prompt a re-entry attempt
+  // that collides with the (pregnancy_id, visit_number) unique
+  // constraint. It's surfaced back to the caller rather than silently
+  // swallowed like a failed audit write (auditService.logAuditEvent),
+  // though, since an undetected risk here is a bigger problem than an
+  // undetected error there.
   let riskFlags: RiskFlagRow[] = [];
   let riskEvaluationError: string | undefined;
   try {

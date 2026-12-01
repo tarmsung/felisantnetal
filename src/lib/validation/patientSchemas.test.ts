@@ -85,7 +85,7 @@ describe("patientFormSchema", () => {
     }
   });
 
-  describe("field rules (Phase 11)", () => {
+  describe("field rules", () => {
     const issuesFor = (overrides: Record<string, unknown>) => {
       const r = patientFormSchema.safeParse(baseInput(overrides));
       return r.success ? [] : r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);

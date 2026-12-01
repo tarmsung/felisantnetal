@@ -1,16 +1,13 @@
 -- Migration 0003: patients & pregnancies
 --
--- DESIGN NOTE (deviates from the literal spec field list, intentionally):
--- The spec lists gravida/para/gestational_information/LMP/EDD under
--- "patients", but also explicitly requires (section 4, "pregnancies";
--- section 34 rule 2) that a patient be able to have more than one
--- pregnancy episode over time. Storing pregnancy-specific data on the
--- patient row would make it impossible to keep a second pregnancy's LMP/
--- EDD without destroying the first pregnancy's history. Those fields
--- therefore live on public.pregnancies (one-to-many from patients), which
--- is the normalized shape the spec itself calls for elsewhere. `age` is
--- likewise not stored — it is derived from date_of_birth at query/display
--- time so it can never go stale.
+-- DESIGN NOTE: gravida/para/gestational_information/LMP/EDD describe a
+-- pregnancy, not a patient, and a patient must be able to have more
+-- than one pregnancy episode over time. Storing pregnancy-specific data
+-- on the patient row would make it impossible to keep a second
+-- pregnancy's LMP/EDD without destroying the first pregnancy's history.
+-- Those fields therefore live on public.pregnancies (one-to-many from
+-- patients). `age` is likewise not stored — it is derived from
+-- date_of_birth at query/display time so it can never go stale.
 
 create table public.patients (
   id uuid primary key default gen_random_uuid(),

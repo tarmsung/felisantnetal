@@ -39,7 +39,7 @@ export function ClinicalRulesTable({ rules }: { rules: ClinicalRuleRow[] }) {
       <p className="text-sm text-muted-foreground">
         Evaluated automatically every time a clinical visit is recorded. A rule stays inactive
         until you give it a real threshold from the clinic&apos;s approved guideline — this system
-        never invents or suggests one (spec section 11).
+        never invents or suggests one.
       </p>
       <div className="flex flex-col gap-3">
         {rules.map((rule) => (

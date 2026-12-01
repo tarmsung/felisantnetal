@@ -21,7 +21,7 @@
 #   - Caddy (below) is OPT-IN, for a fresh server with nothing else on
 #     ports 80/443:  docker compose --profile caddy --env-file .env.local up -d --build
 #
-# whatsapp-service (Phase 5): read whatsapp-service/README.md — in
+# whatsapp-service: read whatsapp-service/README.md — in
 # particular its ban-risk disclosure — before pairing a real clinic
 # WhatsApp number to it.
 

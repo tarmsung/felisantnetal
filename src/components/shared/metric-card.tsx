@@ -18,7 +18,7 @@ const TONE_ICON_CLASSES: Record<Required<MetricCardProps>["tone"], string> = {
   destructive: "bg-destructive/10 text-destructive",
 };
 
-/** The dashboard KPI tile used throughout section 12 of the build spec. */
+/** The KPI tile used throughout the dashboard. */
 export function MetricCard({
   label,
   value,

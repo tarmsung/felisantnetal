@@ -1,6 +1,6 @@
--- Migration 0015 (Phase 5): WhatsApp reminders need a phone number in
+-- Migration 0015: WhatsApp reminders need a phone number in
 -- WhatsApp's JID format (country code + number, no leading zero/plus),
--- but patients.phone/alternative_phone are free text (spec allows any
+-- but patients.phone/alternative_phone are free text (they accept any
 -- format a nurse is handed) — normalizing that free text requires
 -- knowing which country's local-format numbers to assume. Rather than
 -- hardcoding Zimbabwe's "263" in application code, this is an

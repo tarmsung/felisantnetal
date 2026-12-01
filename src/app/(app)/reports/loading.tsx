@@ -3,8 +3,8 @@ import { Card, CardHeader, CardContent } from "@/components/ui/card";
 
 /**
  * Reports aggregates over a whole date range and renders trend charts;
- * this file-based loading UI covers that stretch (Phase 9 optimization
- * pass), same reasoning as dashboard/loading.tsx.
+ * this file-based loading UI covers that stretch, same reasoning as
+ * dashboard/loading.tsx.
  */
 export default function ReportsLoading() {
   return (

@@ -2,9 +2,9 @@
 --
 -- Append-only by construction (migration 0007 blocks UPDATE and DELETE
 -- outright, even for administrators). Rows are written by the server-side
--- auditService after every mutation listed in spec section 4 (patient
--- create/edit, appointment create/change, clinical record change, risk
--- flag change, user change, report generation, login, notification action).
+-- auditService after every audited mutation (patient create/edit,
+-- appointment create/change, clinical record change, risk flag change,
+-- user change, report generation, login, notification action).
 
 create table public.audit_logs (
   id uuid primary key default gen_random_uuid(),

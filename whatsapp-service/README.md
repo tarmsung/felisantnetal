@@ -2,7 +2,7 @@
 
 A small, standalone REST wrapper around [`@whiskeysockets/baileys`](https://github.com/WhiskeySockets/Baileys)
 that lets the main Felis Clinic app send appointment-reminder WhatsApp
-messages (Phase 5). It's deliberately separate from the Next.js app: a
+messages. It's deliberately separate from the Next.js app: a
 WhatsApp connection is a long-lived, stateful WebSocket with on-disk
 session credentials, which doesn't fit a request-scoped Next.js
 deployment model. This service is the one thing that holds that state;

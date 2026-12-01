@@ -1,4 +1,4 @@
--- Migration 0011 (Phase 2): register_patient()
+-- Migration 0011: register_patient()
 --
 -- Registering a patient always creates two rows — patients and its first
 -- pregnancies episode — and both must succeed or neither should. A

@@ -18,7 +18,7 @@ export interface CreateStaffUserInput {
  *
  * SECURITY: this function does not check who is calling it — that is the
  * caller's job. Every code path that reaches this (the admin "create
- * user" server action in Phase 8, and scripts/seed.ts) MUST verify the
+ * user" server action and scripts/seed.ts) MUST verify the
  * acting context is authorized (requireAdmin(), or "this is a one-time
  * local bootstrap script") before calling it. Never expose this directly
  * to a client-callable endpoint without that check.
@@ -153,7 +153,7 @@ export async function updateUserStatus(
 /**
  * Admin-driven password reset — there's no self-service "forgot
  * password" email flow yet (that needs an email provider this project
- * doesn't have; WhatsApp, Phase 5, isn't a substitute for it). An
+ * doesn't have; WhatsApp isn't a substitute for it). An
  * administrator sets a new temporary password directly and communicates
  * it to the staff member out of band, same as account creation.
  */

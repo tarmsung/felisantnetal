@@ -23,8 +23,8 @@ const isoDate = z
  * These bounds are data-entry sanity guards against typos (a misplaced
  * decimal point, an extra digit) — not clinical thresholds. The actual
  * judgement of what's clinically concerning lives entirely in the
- * administrator-configured clinical_rules table (see riskService.ts /
- * spec section 11). Bounds here are kept deliberately generous so a
+ * administrator-configured clinical_rules table (see riskService.ts).
+ * Bounds here are kept deliberately generous so a
  * genuine outlier reading is never blocked from being recorded.
  */
 const optionalDecimal = (min: number, max: number) =>
@@ -74,8 +74,8 @@ export type RecordVisitInput = z.infer<typeof recordVisitSchema>;
 export type RecordVisitValues = z.input<typeof recordVisitSchema>;
 
 /**
- * Admin-only correction (spec section 10: "Do not silently alter
- * entered clinical values" — a nurse's own typo fix goes through an
+ * Admin-only correction (entered clinical values are never silently
+ * altered — a nurse's own typo fix goes through an
  * admin-reviewed correction, not a silent edit; enforced independently
  * at the RLS layer too, migration 0009's clinical_visits_update_admin).
  * A reason is mandatory so the audit trail always explains *why* a

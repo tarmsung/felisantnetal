@@ -14,11 +14,11 @@ export { evaluateRule, evaluateVisitAgainstRules } from "@/lib/services/riskRule
 export type { EvaluableVisit, TriggeredRule } from "@/lib/services/riskRules";
 
 /**
- * Phase 4 (spec section 43): the configurable clinical rules engine.
+ * The configurable clinical rules engine.
  * Evaluates a new clinical_visits row against every active row in
  * clinical_rules and raises risk_flags rows, recording rule_version for
  * traceability. Deliberately does not — and must never — invent
- * threshold values itself (spec section 11); it only evaluates what an
+ * threshold values itself; it only evaluates what an
  * administrator has configured and activated (migration 0010 seeds every
  * rule with is_active = false and null thresholds for exactly this
  * reason — see that migration's comment). The pure evaluation logic
@@ -38,7 +38,7 @@ export async function getActiveClinicalRules(): Promise<ClinicalRuleRow[]> {
   return data ?? [];
 }
 
-/** Backs the Settings page's Clinical Rules tab (Phase 8) — all five configured slots, active or not. */
+/** Backs the Settings page's Clinical Rules tab — all five configured slots, active or not. */
 export async function listAllClinicalRules(): Promise<ClinicalRuleRow[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase.from("clinical_rules").select("*").order("field");
@@ -216,12 +216,12 @@ export interface HighRiskPatientRow {
 }
 
 /**
- * Backs the High Risk page (spec section 12). Never claims a diagnosis
- * (spec section 48) — "high risk" here means exactly one thing: this
- * patient has at least one risk_flags row with status = 'active', which
- * patients.risk_status already mirrors via the sync_patient_risk_status
- * trigger (migration 0007). This groups the underlying flags so a nurse
- * can see *why*, not just that a badge is red.
+ * Backs the High Risk page. Never claims a diagnosis — "high risk"
+ * here means exactly one thing: this patient has at least one
+ * risk_flags row with status = 'active', which patients.risk_status
+ * already mirrors via the sync_patient_risk_status trigger (migration
+ * 0007). This groups the underlying flags so a nurse can see *why*,
+ * not just that a badge is red.
  */
 export async function listHighRiskPatients(
   filters: HighRiskFilters = {},

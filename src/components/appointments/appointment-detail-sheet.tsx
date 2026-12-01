@@ -44,8 +44,8 @@ export function AppointmentDetailSheet({
 
   if (!appointment) return null;
 
-  // Spec section 13 explicitly lists "Mark completed, Reschedule,
-  // Contact patient, Add note" as actions on a *missed* appointment —
+  // "Mark completed, Reschedule, Contact patient, Add note" all stay
+  // available on a *missed* appointment —
   // a missed visit isn't a dead end, it's exactly the case the Missed
   // Visits page exists to help a nurse resolve. Only "Mark missed"
   // itself doesn't make sense to offer again once already missed.

@@ -25,7 +25,7 @@ export default async function AppLayout({
             descendant wants to be (a table cell with a long, unbroken
             reason/notes string, say) instead of holding to the space the
             sidebar row actually gives it — the classic "flexbox ignores
-            my overflow-x-auto wrapper" bug. Found live (Phase 6): a
+            my overflow-x-auto wrapper" bug. Found live: a
             table cell with a long risk-flag reason forced this whole
             column, and the page, to scroll horizontally instead of just
             that one table scrolling within its own border. */}

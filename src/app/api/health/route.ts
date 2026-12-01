@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 // Deliberately outside the (app) route group and excluded from proxy.ts's
-// matcher (Phase 10): an orchestrator/load balancer's liveness probe has
+// matcher: an orchestrator/load balancer's liveness probe has
 // no session cookie and shouldn't be redirected to /login, and shouldn't
 // pay for a session-refresh round trip on every check either.
 export const runtime = "nodejs";

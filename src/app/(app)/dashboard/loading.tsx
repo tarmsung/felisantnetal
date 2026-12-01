@@ -3,9 +3,8 @@ import { Card, CardHeader, CardContent } from "@/components/ui/card";
 
 /**
  * The dashboard runs several live aggregate queries and renders four
- * charts (Phase 6) on every load — Next's file-based loading UI shows
- * this instantly on navigation instead of a blank page for that stretch
- * (Phase 9 optimization pass).
+ * charts on every load — Next's file-based loading UI shows this
+ * instantly on navigation instead of a blank page for that stretch.
  */
 export default function DashboardLoading() {
   return (

@@ -2,7 +2,7 @@
   "name": "felis-clinic-whatsapp-service",
   "version": "1.0.0",
   "private": true,
-  "description": "Small standalone REST wrapper around @whiskeysockets/baileys for the Felis Clinic ANC app's WhatsApp reminders (Phase 5). See README.md before deploying this against a real clinic WhatsApp number.",
+  "description": "Small standalone REST wrapper around @whiskeysockets/baileys for the Felis Clinic ANC app's WhatsApp reminders. See README.md before deploying this against a real clinic WhatsApp number.",
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",

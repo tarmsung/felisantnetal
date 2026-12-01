@@ -43,9 +43,8 @@ type PaginationLinkProps = {
  * A plain `<a>` styled with the button variant classes directly, not
  * Base UI's `<Button render={<a/>}>` composition — that composition's
  * server/client prop merge disagreed on `data-slot`/`tabIndex` for a
- * conditionally-disabled link (found live, Phase 8: the first page
- * with real multi-page pagination — every earlier list stayed on one
- * page, so this hydration mismatch had nothing to trigger it before).
+ * conditionally-disabled link (found live: the hydration mismatch only
+ * shows up once a list actually spans more than one page).
  * A pagination link is semantically an `<a>` regardless, so rendering
  * it directly sidesteps the mismatch entirely instead of chasing it
  * through Base UI's internals.

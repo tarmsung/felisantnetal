@@ -23,8 +23,8 @@ interface DuplicateWarningDialogProps {
 }
 
 /**
- * Spec section 5: "Display a warning rather than silently creating
- * duplicates." This never blocks registration outright — a nurse who
+ * Shows a warning rather than silently creating a duplicate patient.
+ * This never blocks registration outright — a nurse who
  * has looked at the matches and is confident this is a genuinely new
  * patient can still proceed.
  */

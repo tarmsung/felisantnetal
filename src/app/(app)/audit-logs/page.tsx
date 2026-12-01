@@ -66,7 +66,7 @@ export default async function AuditLogsPage({
   return (
     <div className="flex flex-col gap-5">
       <p className="max-w-2xl text-sm text-muted-foreground">
-        Every create/update across the system (spec section 25) — administrator-only. Deletions
+        Every create/update across the system — administrator-only. Deletions
         never appear here because the database doesn&apos;t allow them (migration 0007).
       </p>
 

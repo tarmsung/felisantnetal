@@ -14,7 +14,7 @@ import { listMissedAppointments, type MissedAppointmentRow } from "@/lib/service
 import type { AppointmentStatus, PatientStatus, RiskSeverity, RiskStatus } from "@/types/database";
 
 /**
- * Phase 6 (spec section 43): monthly attendance, missed-visit,
+ * Monthly attendance, missed-visit,
  * high-risk and patient-summary reports, plus the dashboard's trend
  * charts — all built on real aggregate queries over a caller-supplied
  * clinic-local date range (see lib/reportRange.ts), never sample data.
@@ -231,7 +231,7 @@ export interface MissedVisitReport {
   rows: MissedAppointmentRow[];
 }
 
-/** Scopes appointmentService.listMissedAppointments (Phase 3) to a date range rather than duplicating its patient/CHW join logic. */
+/** Scopes appointmentService.listMissedAppointments to a date range rather than duplicating its patient/CHW join logic. */
 export async function getMissedVisitReport(startKey: string, endKey: string): Promise<MissedVisitReport> {
   const { startIso, endIso } = rangeToIso(startKey, endKey);
   const rows = await listMissedAppointments({ scheduledFromIso: startIso, scheduledToIso: endIso });

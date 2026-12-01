@@ -17,7 +17,7 @@ export interface LoginActionState {
  * URL parsers anyway, since backslash is normalized to forward-slash for
  * http(s) URLs — `/\evil.com` or `\\evil.com` still resolve as
  * protocol-relative, turning a normal login into an open redirect used
- * for phishing (Phase 9 security pass finding). An allowlist of the
+ * for phishing. An allowlist of the
  * characters this app's real routes ever use is simpler to reason about
  * than trying to enumerate every parser quirk a denylist would need to
  * cover; none of this app's routes carry a query string in `next` (see

@@ -14,8 +14,7 @@ export default async function UsersPage() {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-2xl text-sm text-muted-foreground">
-          Staff accounts are created here by an administrator — there is no self-registration
-          (spec section 35).
+          Staff accounts are created here by an administrator — there is no self-registration.
         </p>
         <AddUserDialog />
       </div>

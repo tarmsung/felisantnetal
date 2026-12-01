@@ -25,7 +25,7 @@ export default async function HighRiskPage({
   return (
     <div className="flex flex-col gap-5">
       <p className="text-sm text-muted-foreground">
-        Every patient with at least one active clinical review flag (spec section 12) — this
+        Every patient with at least one active clinical review flag — this
         reflects reviewer judgement, not a diagnosis.
       </p>
       <HighRiskFilters />

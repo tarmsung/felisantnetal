@@ -9,18 +9,16 @@ import {
 } from "./rules";
 
 /**
- * What's actually required to submit vs. what the spec lists as fields
- * the form must merely *capture* are two different things (see spec
- * section 4's own caution against over-assuming required fields).
- * Full name and EDD are non-negotiable — you can't identify a patient
- * or schedule ANC without them. Community health worker is required
- * because it's asked for alongside identity fields in spec section 5
- * and every later phase (missed-visit follow-up, field worker
- * dashboards) depends on it being set at registration, not backfilled.
- * National ID and phone are present on the form (spec section 5) but
+ * What's actually required to submit vs. what the form merely
+ * *captures* are two different things (it's easy to over-assume
+ * required fields). Full name and EDD are non-negotiable — you can't
+ * identify a patient or schedule ANC without them. Community health
+ * worker is required because missed-visit follow-up and the field
+ * worker dashboards depend on it being set at registration, not
+ * backfilled. National ID and phone are present on the form but
  * optional — plenty of real patients, especially in this setting,
  * won't have a national ID on hand at registration, and hard-blocking
- * on it would contradict "designed for real clinic use" (spec section 1).
+ * on it would get in the way of real clinic use.
  */
 const optionalText = (max: number) =>
   z

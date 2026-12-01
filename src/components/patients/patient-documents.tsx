@@ -1,7 +1,7 @@
 import { FileText, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-/** Spec section 43 Phase 7: "Downloadable patient documents". Currently just the ANC card — a real PDF (@react-pdf/renderer) rendered from live patient/visit data, never a placeholder file. */
+/** Downloadable patient documents. Currently just the ANC card — a real PDF (@react-pdf/renderer) rendered from live patient/visit data, never a placeholder file. */
 export function PatientDocuments({ patientId }: { patientId: string }) {
   return (
     <div className="flex flex-col gap-2">

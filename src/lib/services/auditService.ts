@@ -13,15 +13,15 @@ export interface AuditLogInput {
 }
 
 /**
- * Central place every other service calls after a mutation, per spec
- * section 4/25: "who created/edited a record, when, what changed, old
- * value, new value". Writes go through the caller's own session (RLS
+ * Central place every other service calls after a mutation, recording
+ * who created/edited a record, when, what changed, old value and new
+ * value. Writes go through the caller's own session (RLS
  * policy audit_logs_insert requires user_id = auth.uid()), so a nurse
  * can never forge an entry attributed to someone else.
  *
  * Deliberately swallows its own errors after logging to the server
  * console: a failed audit write must never block the user-facing
- * operation it's describing (spec section 24: robust error handling),
+ * operation it's describing,
  * but a silent audit gap is also a problem worth surfacing to ops, hence
  * the console.error rather than a bare catch.
  */
@@ -52,7 +52,7 @@ export async function logAuditEvent(input: AuditLogInput): Promise<void> {
 /**
  * Reduces a before/after pair down to only the fields that actually
  * changed, so audit_logs.old_values/new_values reads as a real diff
- * (spec section 25) instead of two full-row dumps. Returns null when
+ * instead of two full-row dumps. Returns null when
  * nothing changed, so callers can skip writing a no-op audit entry.
  */
 export function diffForAudit(
@@ -104,9 +104,9 @@ async function attachActorNames(
 }
 
 /**
- * Backs the "Audit History" tab on a patient's profile (spec section
- * 6). RLS (audit_logs_select_admin, migration 0009) restricts SELECT
- * to administrators only — this function doesn't add its own role
+ * Backs the "Audit History" tab on a patient's profile. RLS
+ * (audit_logs_select_admin, migration 0009) restricts SELECT to
+ * administrators only — this function doesn't add its own role
  * check, it relies on that: a nurse's session simply gets an empty
  * result here (or the page hides the tab entirely; see
  * app/(app)/patients/[id]/page.tsx).
@@ -145,7 +145,7 @@ export interface ListAuditLogsResult {
   pageSize: number;
 }
 
-/** Backs the global Audit Log viewer (spec section 6/35, Phase 8) — every entity type, not scoped to one record. Same admin-only RLS as listAuditLogsForEntity. */
+/** Backs the global Audit Log viewer — every entity type, not scoped to one record. Same admin-only RLS as listAuditLogsForEntity. */
 export async function listAuditLogs(filters: AuditLogFilters = {}, page = 1): Promise<ListAuditLogsResult> {
   const supabase = await createSupabaseServerClient();
   const safePage = Math.max(1, page);

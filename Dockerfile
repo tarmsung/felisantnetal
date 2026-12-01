@@ -38,7 +38,7 @@ EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
-# /api/health (Phase 10) actually queries Supabase, not just "is Node up" —
+# /api/health actually queries Supabase, not just "is Node up" —
 # see src/app/api/health/route.ts. wget comes from alpine's busybox, no
 # extra install needed.
 # 127.0.0.1, not localhost: inside the container localhost resolves to

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { todayKey } from "@/lib/calendar";
 
 /**
- * Shared data-entry rules (Phase 11 — field validation). Pure and
+ * Shared data-entry rules (field validation). Pure and
  * dependency-light so the same functions run in the browser (the
  * react-hook-form resolver) and on the server (every server action
  * re-validates; the browser is never trusted) — a rule that only lived

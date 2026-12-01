@@ -78,7 +78,7 @@ function envCredentialsFor(role: StaffRole): { credentials: LoginCredentials | n
  * or E2E_NURSE_EMAIL/E2E_NURSE_PASSWORD (role: "nurse") in .env.local.
  * These MUST point at real but disposable staff accounts created
  * specifically for E2E testing — via the app's own Users module
- * (Phase 8, see e2e/admin-users.spec.ts) or scripts/seed.ts — and must
+ * (see e2e/admin-users.spec.ts) or scripts/seed.ts — and must
  * be distinct from any account a real clinic staff member actually
  * signs in with. Never point these at a production login.
  *

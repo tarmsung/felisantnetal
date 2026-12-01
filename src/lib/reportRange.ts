@@ -1,10 +1,10 @@
 /**
- * Pure date-range resolution for the Reports/Dashboard module (spec
- * section 43, Phase 6) — no I/O, so it's directly unit-testable the
- * same way lib/dates.ts and lib/calendar.ts are (see
- * reportRange.test.ts). Every boundary is a clinic-local calendar day
- * key ("YYYY-MM-DD"), converted to a queryable [start, end) instant
- * range by the caller via lib/calendar.ts's getDayRange, so a report
+ * Pure date-range resolution for the Reports/Dashboard module — no
+ * I/O, so it's directly unit-testable the same way lib/dates.ts and
+ * lib/calendar.ts are (see reportRange.test.ts). Every boundary is a
+ * clinic-local calendar day key ("YYYY-MM-DD"), converted to a
+ * queryable [start, end) instant range by the caller via
+ * lib/calendar.ts's getDayRange, so a report
  * for "1–31 Aug" never drifts by a few hours depending on server
  * timezone the way a bare `new Date()` range would.
  */

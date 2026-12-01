@@ -18,7 +18,7 @@ export interface ReportPdfData {
   totalRowCount: number;
 }
 
-/** Any of the four Reports-page report types (spec section 43), rendered generically from already-computed reportService output — same summary/table data the on-screen page and the CSV export use, just laid out for print. */
+/** Any of the four Reports-page report types, rendered generically from already-computed reportService output — same summary/table data the on-screen page and the CSV export use, just laid out for print. */
 export function ReportDocument({
   clinicSettings,
   reportTitle,

@@ -46,7 +46,7 @@ next-env.d.ts
 /test-results
 /blob-report
 
-# whatsapp-service (Phase 5) — a separate Node project, not covered by
+# whatsapp-service — a separate Node project, not covered by
 # the root-anchored ignores above. auth_info holds live WhatsApp session
 # credentials — never commit it, same reasoning as .env* above.
 whatsapp-service/node_modules

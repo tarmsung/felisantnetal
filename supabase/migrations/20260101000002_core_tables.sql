@@ -31,4 +31,4 @@ create table public.community_health_workers (
 );
 
 comment on table public.community_health_workers is
-  'Community health workers are referenced by patients.community_health_worker_id but do not log into the system themselves (out of scope per spec).';
+  'Community health workers are referenced by patients.community_health_worker_id but do not log into the system themselves.';

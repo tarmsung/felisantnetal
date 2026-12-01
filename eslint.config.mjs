@@ -12,13 +12,13 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Playwright's own generated output (Phase 10) — bundled trace-viewer
+    // Playwright's own generated output — bundled trace-viewer
     // JS and per-test artifacts, not source, but nothing above already
     // excluded it and `npm run lint` was linting minified vendor code as
     // a result the first time this repo actually had E2E output to find.
     "playwright-report/**",
     "test-results/**",
-    // whatsapp-service (Phase 5) is a genuinely separate Node project —
+    // whatsapp-service is a genuinely separate Node project —
     // its own package.json/tsconfig/node_modules — not part of the
     // Next.js app this config is for. Its React-flavored rules
     // (react-hooks/*) produce false positives against plain functions

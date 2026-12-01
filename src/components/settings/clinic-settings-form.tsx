@@ -42,7 +42,7 @@ export function ClinicSettingsForm({ settings }: { settings: ClinicSettingsRow |
     <Card>
       <CardContent className="flex flex-col gap-4">
         <p className="text-sm text-muted-foreground">
-          Shown on every generated ANC card and report PDF (Phase 7), and wherever the clinic name
+          Shown on every generated ANC card and report PDF, and wherever the clinic name
           appears in the app.
         </p>
         <div className="grid grid-cols-2 gap-4">
@@ -79,7 +79,7 @@ export function ClinicSettingsForm({ settings }: { settings: ClinicSettingsRow |
           />
           <p className="text-xs text-muted-foreground">
             Digits only, no plus sign. Used to turn a patient&apos;s local-format phone number into
-            a WhatsApp-reachable one when sending reminders (Phase 5).
+            a WhatsApp-reachable one when sending reminders.
           </p>
         </div>
         {error ? (

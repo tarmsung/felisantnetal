@@ -28,7 +28,7 @@ export const clinicSettingsSchema = z.object({
   logo_url: optionalText(500),
   // Digits only, no plus sign — see migration 0015's column comment.
   // Used to normalize a patient's local-format phone number (e.g. a
-  // leading-zero Zimbabwean number) into a WhatsApp JID (Phase 5).
+  // leading-zero Zimbabwean number) into a WhatsApp JID.
   default_phone_country_code: z
     .string()
     .trim()
@@ -41,8 +41,8 @@ export type ClinicSettingsValues = z.input<typeof clinicSettingsSchema>;
 /**
  * Gestational week bounds (1-45) are a sanity guard against a typo, not
  * a clinical claim about when a visit "should" happen — that judgement
- * stays entirely with whoever enters it, per spec section 7/11: this
- * system never invents or second-guesses a clinical guideline value.
+ * stays entirely with whoever enters it: this system never invents or
+ * second-guesses a clinical guideline value.
  */
 export const ancScheduleTemplateSchema = z.object({
   recommended_gestational_week: optionalNumber(1, 45),
@@ -91,7 +91,7 @@ export const notificationSettingsSchema = z.object({
     .regex(/^\d+$/, "Enter a whole number of minutes.")
     .transform((v) => Number(v))
     .refine((v) => v >= 1 && v <= 1440, { message: "Enter between 1 and 1440 minutes (24 hours)." }),
-  // Fixed set, not free text (Phase 5) — these are the only two
+  // Fixed set, not free text — these are the only two
   // NotificationProvider implementations that actually exist
   // (lib/services/notifications/index.ts); a typo here would otherwise
   // silently fall back to "console" and quietly never send anything.

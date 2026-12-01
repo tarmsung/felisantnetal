@@ -78,7 +78,7 @@ function buildCsp(nonce: string): string {
  *      without this, sessions silently expire mid-use).
  *   2. Redirect signed-out users away from anything but the public paths,
  *      and signed-in users away from /login.
- *   3. Stamp a per-request CSP nonce (Phase 9 security pass) onto both
+ *   3. Stamp a per-request CSP nonce onto both
  *      the request (so a Server Component could read it via headers() if
  *      it ever needs to nonce something itself) and the response.
  *
@@ -146,10 +146,10 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // api/health (Phase 10): an orchestrator's liveness probe has no
+    // api/health: an orchestrator's liveness probe has no
     // session cookie and shouldn't be redirected to /login, or pay for
     // a session-refresh round trip on every check.
-    // api/cron/reminders (Phase 5): an external scheduler trigger has
+    // api/cron/reminders: an external scheduler trigger has
     // no session cookie either — it authenticates itself with
     // CRON_SECRET (see that route's own comment), not a staff login.
     "/((?!_next/static|_next/image|favicon.ico|brand/|api/health|api/cron/|.*\\.(?:svg|png|jpg|jpeg|webp)$).*)",

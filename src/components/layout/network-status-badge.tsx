@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 
 /**
  * Real connectivity indicator (navigator.onLine + online/offline events),
- * not a fabricated "synced Nx ago" placeholder — the spec explicitly
- * warns against fake dashboard/status data (section 44). Low-end Android
- * handsets on shaky rural connectivity (section 18) are exactly the
+ * not a fabricated "synced Nx ago" placeholder — this app never shows
+ * fake dashboard/status data. Low-end Android handsets on shaky rural
+ * connectivity are exactly the
  * audience this is for; a genuine offline queue is future work, but
  * knowing you're offline right now is useful today.
  *

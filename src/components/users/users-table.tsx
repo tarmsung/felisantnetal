@@ -21,7 +21,7 @@ import type { UserRow } from "@/types/database";
 export function UsersTable({ users, currentUserId }: { users: UserRow[]; currentUserId: string }) {
   const router = useRouter();
   // Derived by id from the (server-refreshed) `users` prop — see
-  // appointment-calendar.tsx's comment (Phase 3) for why this beats
+  // appointment-calendar.tsx's comment for why this beats
   // storing a copy of the selected row.
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);

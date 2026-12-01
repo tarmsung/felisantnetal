@@ -35,8 +35,8 @@ interface SelectedPatient {
 
 export function HighRiskTable({ rows }: { rows: HighRiskPatientRow[] }) {
   const router = useRouter();
-  // Deliberately NOT derived from `rows` by id (unlike Phase 3's
-  // pattern elsewhere): resolving a patient's last active flag makes
+  // Deliberately NOT derived from `rows` by id (unlike the pattern
+  // elsewhere): resolving a patient's last active flag makes
   // them drop out of `rows` entirely on refresh (they're no longer
   // high-risk), which is the expected, successful outcome here — not
   // staleness to guard against. Captured directly at click time so the

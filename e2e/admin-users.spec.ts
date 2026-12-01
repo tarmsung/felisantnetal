@@ -89,8 +89,7 @@ test.describe("admin users management", () => {
     createdUserId = created?.id ?? null;
     expect(createdUserId).not.toBeNull();
 
-    // AddUserDialog's own "Done" button now calls router.refresh()
-    // (fixed in this same phase — it didn't before), but an explicit
+    // AddUserDialog's own "Done" button calls router.refresh(), but an explicit
     // reload here is one less thing for this test to depend on timing
     // for, and costs nothing since production compiles are fast.
     await page.reload();

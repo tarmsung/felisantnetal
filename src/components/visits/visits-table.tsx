@@ -18,7 +18,7 @@ import type { ClinicalVisitListRow } from "@/lib/services/clinicalVisitService";
 export function VisitsTable({ rows, isAdmin }: { rows: ClinicalVisitListRow[]; isAdmin: boolean }) {
   const router = useRouter();
   // Derived by id from the (server-refreshed) `rows` prop, not a stored
-  // copy — see appointment-calendar.tsx's comment (Phase 3) for why.
+  // copy — see appointment-calendar.tsx's comment for why.
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const selected = rows.find((r) => r.id === selectedId) ?? null;

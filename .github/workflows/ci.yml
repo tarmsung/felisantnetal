@@ -1,6 +1,6 @@
 name: CI
 
-# Phase 10. Runs everything that doesn't need a real Supabase project —
+# Runs everything that doesn't need a real Supabase project —
 # lint, typecheck, unit tests (Vitest, pure logic only, no live network
 # calls), and a production build. Deliberately does NOT run the
 # Playwright E2E suite here: those tests exercise a real hosted Supabase

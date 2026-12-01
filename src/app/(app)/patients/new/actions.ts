@@ -31,7 +31,7 @@ export type RegisterPatientActionResult =
  *
  * `skipDuplicateCheck` is how the UI's "Register anyway" button
  * resubmits after the nurse has seen the potential-duplicate warning
- * (spec section 5) and chosen to proceed.
+ * and chosen to proceed.
  */
 export async function registerPatientAction(
   input: PatientFormInput,
