@@ -11,11 +11,8 @@ interface EmptyStateProps {
 
 /**
  * Reusable "nothing here yet" panel — used for genuinely empty data
- * (e.g. no missed appointments today) and, in this early phase of the
- * build, for modules that are designed but not wired up yet (see
- * ComingSoon, which wraps this). Section 20 of the build spec asks for
- * exactly this component; every screen should reuse it rather than
- * hand-rolling its own empty/placeholder markup.
+ * (e.g. no missed appointments today). Every screen should reuse it
+ * rather than hand-rolling its own empty/placeholder markup.
  */
 export function EmptyState({
   icon: Icon,

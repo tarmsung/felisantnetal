@@ -9,8 +9,8 @@
  * HTTP (e.g. a VPS addressed by bare IP before a domain exists): a
  * browser refuses to store a Secure cookie from a non-HTTPS origin, so
  * sign-in appears to succeed and then immediately bounces back to
- * /login. Plain HTTP is not something to run real patient data over
- * (see README "Deploying to a VPS") — this just makes the failure
+ * /login. Plain HTTP is not something to run real patient data over;
+ * this just makes the failure
  * mode honest instead of mysterious, and makes the cookie correct the
  * moment HTTPS is in place with no code change.
  *

@@ -3,7 +3,7 @@
 # SITE_ADDRESS (from .env.local) decides everything:
 #   ":80"                       plain HTTP on whatever IP the server has —
 #                               the no-domain fallback. NOT safe for real
-#                               patient data; see README "Deploying to a VPS".
+#                               patient data.
 #   "felis.duckdns.org" (any    Caddy obtains and renews a Let's Encrypt
 #    hostname pointing at       certificate automatically and redirects
 #    this server)               HTTP -> HTTPS. No other change needed.

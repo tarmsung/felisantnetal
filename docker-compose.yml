@@ -3,7 +3,7 @@
 # VPS or any Docker host, with secrets supplied at deploy time, never
 # baked into an image.
 #
-# Usage (see README "Deploying to a VPS" for the full walkthrough):
+# Usage:
 #   1. cp .env.example .env.local   and fill it in
 #   2. docker compose --env-file .env.local up -d --build
 #

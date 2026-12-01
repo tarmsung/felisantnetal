@@ -3,7 +3,7 @@
  *
  * These tests run against a real, hosted Supabase project — the same
  * one the developer live-tests against day to day, not a disposable
- * test database (see README.md "Running tests" / playwright.config.ts).
+ * test database (see playwright.config.ts).
  * Every helper here exists to make that safe:
  *
  *  - `createSupabaseAdminClient()` gives tests a service-role client for
@@ -231,8 +231,7 @@ export async function createTestPatientWithPregnancy(
  * soft-delete field instead." This fires even for a service-role
  * connection, which is otherwise the one client that bypasses Row
  * Level Security; there is no privilege level that can hard-delete
- * these rows through this schema, by design (see README.md "Security
- * considerations").
+ * these rows through this schema, by design.
  *
  * So "clean up after the test" here means the closest equivalent the
  * schema allows:

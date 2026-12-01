@@ -4,8 +4,7 @@ name: CI
 # lint, typecheck, unit tests (Vitest, pure logic only, no live network
 # calls), and a production build. Deliberately does NOT run the
 # Playwright E2E suite here: those tests exercise a real hosted Supabase
-# project end to end (see playwright.config.ts and README "Running
-# tests"), and this clinic's data is not something to touch from an
+# project end to end (see playwright.config.ts), and this clinic's data is not something to touch from an
 # automated, unattended workflow on every push. Run `npm run test:e2e`
 # locally, pointed at a project you're comfortable seeding and cleaning
 # up against, before a release.

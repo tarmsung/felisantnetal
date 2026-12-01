@@ -3,8 +3,7 @@ import { test, expect } from "@playwright/test";
 /**
  * Requires a configured .env.local (a real Supabase project) — the app
  * can't render at all otherwise, since proxy.ts calls
- * supabase.auth.getUser() on every request. See README.md "Running
- * tests".
+ * supabase.auth.getUser() on every request.
  */
 test.describe("login page", () => {
   test("renders the sign-in form", async ({ page }) => {
