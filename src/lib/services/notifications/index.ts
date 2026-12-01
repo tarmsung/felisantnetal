@@ -9,8 +9,8 @@ export { formatPhoneForWhatsapp } from "./phone";
 
 /**
  * Selected at runtime by notification_settings.whatsapp_provider
- * (administrator-configurable, Settings → Notifications), per
- * ARCHITECTURE.md's "Notifications" section — never a hardcoded choice.
+ * (administrator-configurable, Settings → Notifications), never a
+ * hardcoded choice.
  * Falls back to the console provider for any unset/unrecognized value
  * rather than throwing, so a misconfigured or not-yet-configured
  * project degrades to "logs instead of sending" instead of breaking the

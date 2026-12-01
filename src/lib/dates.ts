@@ -1,8 +1,8 @@
 /**
  * Small date helpers shared across the patient module. Kept pure/no
  * dependencies so they're trivially unit-testable — see dates.test.ts.
- * Values are derived at render/query time, never stored (see
- * ARCHITECTURE.md: "age is never stored").
+ * Values are derived at render/query time, never stored (age is
+ * always computed from date of birth).
  */
 
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

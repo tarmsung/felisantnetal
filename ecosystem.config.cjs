@@ -29,8 +29,8 @@ module.exports = {
       name: "felis-clinic",
       // next.config.ts sets output: "standalone" — this is the
       // production server it produces, NOT `next start` (which
-      // actively refuses to run against a standalone build; see
-      // ARCHITECTURE.md). scripts/prepare-standalone.mjs copies
+      // actively refuses to run against a standalone build).
+      // scripts/prepare-standalone.mjs copies
       // public/ and .next/static/ in alongside it first.
       script: ".next/standalone/server.js",
       cwd: __dirname,

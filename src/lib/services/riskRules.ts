@@ -7,8 +7,7 @@ import type { ClinicalRuleRow, ClinicalVisitRow } from "@/types/database";
  * the same way lib/dates.ts and lib/calendar.ts are — see
  * riskService.test.ts.
  *
- * Threshold convention (an implementation decision, not something the
- * spec dictates — documented here and in ARCHITECTURE.md): for the
+ * Threshold convention (an implementation decision): for the
  * single-sided operators (lt/lte/gt/gte), `threshold_min` is read as
  * *the* configured cutoff value — `threshold_max` is ignored for those.
  * Both thresholds together only matter for the two-sided operators

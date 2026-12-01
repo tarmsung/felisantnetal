@@ -7,8 +7,8 @@ import type { AncScheduleTemplateRow, PregnancyRow } from "@/types/database";
 /**
  * The ANC scheduling engine (spec section 7). Reads
  * anc_schedule_templates (migration 20260101000006) instead of
- * hardcoding visit timing — see that migration and ARCHITECTURE.md for
- * why no gestational-week values are seeded. Until an administrator
+ * hardcoding visit timing. No gestational-week values are seeded (the
+ * clinic's guideline decides them, not the code). Until an administrator
  * configures them (Phase 8's Settings module), this engine can still
  * tell a nurse *which* visit number is next, it just can't suggest a
  * date for it — the UI must make that gap visible, never silently

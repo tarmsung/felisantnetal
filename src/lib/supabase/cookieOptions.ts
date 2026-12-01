@@ -17,8 +17,10 @@
  * NEXT_PUBLIC_* is inlined at build time, so this works identically in
  * client code (client.ts) and server code.
  *
- * `httpOnly` stays at @supabase/ssr's default (false) deliberately —
- * see ARCHITECTURE.md's Phase 9 section.
+ * `httpOnly` stays at @supabase/ssr's default (false) deliberately:
+ * the browser client has to read this same cookie for auth state.
+ * Accepted trade-off, given there are no dangerouslySetInnerHTML call
+ * sites and production has a strict script-src CSP.
  */
 export const supabaseCookieOptions = {
   secure: (process.env.NEXT_PUBLIC_APP_URL ?? "").startsWith("https://"),

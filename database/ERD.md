@@ -2,9 +2,9 @@
 
 Source of truth is always the migrations in
 [`/supabase/migrations`](../supabase/migrations) — this file is a map to
-help navigate them, not a spec in its own right. See
-[`ARCHITECTURE.md`](../ARCHITECTURE.md) for why a few fields sit on a
-different table than the project brief literally listed them under.
+help navigate them. Pregnancy-specific fields (LMP, EDD, gravida/para,
+etc.) live on `pregnancies`, not `patients`, because one patient can have
+several pregnancy episodes over time.
 
 ```mermaid
 erDiagram
@@ -141,11 +141,11 @@ erDiagram
    history-immutability guards.
 8. `20260101000008_indexes.sql`
 9. `20260101000009_rls_policies.sql` — the actual authorization
-   boundary; see ARCHITECTURE.md.
+   boundary.
 10. `20260101000010_seed_config_defaults.sql` — structural defaults only
-    (no invented clinical thresholds — see ARCHITECTURE.md).
+    (no invented clinical thresholds; administrators set those in Settings).
 
-## Tables NOT in this schema (intentionally, per the brief's scope)
+## Tables NOT in this schema (out of scope)
 
 Billing, payments, pharmacy, inpatient/ward management, DHIS2
 integration, and laboratory system integration are explicitly out of

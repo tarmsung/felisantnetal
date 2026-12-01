@@ -13,7 +13,7 @@ import type { Database, NotificationSettingsRow, NotificationTemplateRow } from 
  * actual WhatsApp-sending facade, since an administrator being able to
  * see and adjust those doesn't depend on anything actually being sent.
  * Phase 5 adds that facade (lib/services/notifications/ — a swappable
- * provider interface per ARCHITECTURE.md's "Notifications" section) and
+ * provider interface) and
  * the two functions below that use it.
  */
 

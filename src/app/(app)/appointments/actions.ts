@@ -150,8 +150,8 @@ export async function markAppointmentMissedAction(
 }
 
 /**
- * Manual trigger (ARCHITECTURE.md's "Notifications" section: "any
- * 'send reminder now' button will call the facade") — any active staff
+ * Manual "send reminder now" trigger, going through the same
+ * notifications facade as the cron sweep. Any active staff
  * member, not just an administrator, per reminders_insert's RLS policy
  * (migration 0009). Uses the ordinary RLS-scoped client (a real staff
  * member is acting here), unlike the cron sweep which must use the
